@@ -1,0 +1,69 @@
+{
+  "deliverable": "E6_Economic_and_BreakEven_Analysis",
+  "timestamp_utc": "2026-12-15T11:48:09.215965+00:00",
+  "compute_comparison": {
+    "e3_capex_usd": 0.007185,
+    "e4_capex_usd": 0.030365,
+    "e3_opex_usd_per_1k": 0.003767,
+    "e4_opex_usd_per_1k": 0.000593,
+    "e3_ms_per_star": 282.5,
+    "e4_ms_per_star": 6.098,
+    "speedup_factor": 46.33,
+    "opex_reduction_factor": 6.35,
+    "compute_breakeven_stars": 7304,
+    "usd_per_recovered_c1_e3": 1.35e-05,
+    "usd_per_recovered_c1_e4": 2.1e-06,
+    "cost_efficiency_gain_per_discovery": 6.55
+  },
+  "followup_assumptions": {
+    "contam_beb_prevalence": 0.01,
+    "followup_cost_per_fp_usd": 250.0,
+    "fp_reduction_factor": 7.5
+  },
+  "scaling_table": [
+    {
+      "n_stars": 1000,
+      "compute_usd_e3": 0.011,
+      "compute_usd_e4": 0.031,
+      "compute_savings_usd": -0.02,
+      "expected_fp_subpixel_e3": 2.6,
+      "expected_fp_subpixel_e4": 0.3,
+      "followup_waste_usd_e3": 641.03,
+      "followup_waste_usd_e4": 85.47,
+      "followup_savings_usd": 555.56
+    },
+    {
+      "n_stars": 10000,
+      "compute_usd_e3": 0.0449,
+      "compute_usd_e4": 0.0363,
+      "compute_savings_usd": 0.0086,
+      "expected_fp_subpixel_e3": 25.6,
+      "expected_fp_subpixel_e4": 3.4,
+      "followup_waste_usd_e3": 6410.26,
+      "followup_waste_usd_e4": 854.7,
+      "followup_savings_usd": 5555.56
+    },
+    {
+      "n_stars": 100000,
+      "compute_usd_e3": 0.3839,
+      "compute_usd_e4": 0.0897,
+      "compute_savings_usd": 0.2942,
+      "expected_fp_subpixel_e3": 256.4,
+      "expected_fp_subpixel_e4": 34.2,
+      "followup_waste_usd_e3": 64102.56,
+      "followup_waste_usd_e4": 8547.01,
+      "followup_savings_usd": 55555.56
+    },
+    {
+      "n_stars": 1000000,
+      "compute_usd_e3": 3.7742,
+      "compute_usd_e4": 0.6234,
+      "compute_savings_usd": 3.1508,
+      "expected_fp_subpixel_e3": 2564.1,
+      "expected_fp_subpixel_e4": 341.9,
+      "followup_waste_usd_e3": 641025.64,
+      "followup_waste_usd_e4": 85470.09,
+      "followup_savings_usd": 555555.56
+    }
+  ]
+}

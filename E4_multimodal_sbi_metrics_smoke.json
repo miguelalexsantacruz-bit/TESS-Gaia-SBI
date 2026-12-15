@@ -1,0 +1,55 @@
+{
+  "deliverable": "E4_Multimodal_GaiaGNN_SBI_smoke",
+  "timestamp_utc": "2026-12-15T06:13:27.757327+00:00",
+  "gpu_name": "Tesla T4",
+  "n_params": 1084149,
+  "n_epochs": 3,
+  "total_sbi_sims_seen": 1800,
+  "best_val_macro_f1": 0.5148562654465785,
+  "metrics_test": {
+    "model": "SpatioTemporal_GaiaGNN_SBI",
+    "acc_3cls": 0.5470085470085471,
+    "macro_f1": 0.49793567423163226,
+    "det_any_roc_auc": 0.7483380816714151,
+    "det_any_pr_auc": 0.8788227503756914,
+    "det_any_recall_1fpr": 0.3247863247863248,
+    "vet_target_roc_auc": 0.9053254437869823,
+    "vet_target_pr_auc": 0.8642872888083428,
+    "vet_target_recall_1fpr": 0.42735042735042733,
+    "vet_target_ece": 0.07435709832400678,
+    "precision_at_5": 1.0,
+    "precision_at_10": 1.0,
+    "precision_at_20": 1.0,
+    "subpixel_1vs2_roc_auc": 0.8826795237051648,
+    "subpixel_1vs2_pr_auc": 0.8945522723400234,
+    "fp_neighbor_classified_as_target": 0.07692307692307693
+  },
+  "sbi_posterior_preview": {
+    "log10(P)": {
+      "mae": 0.33756929636001587,
+      "cov90": 0.9615384615384616
+    },
+    "log10(L2/L1)": {
+      "mae": 0.417256236076355,
+      "cov90": 0.9401709401709402
+    },
+    "log10(depth)": {
+      "mae": 0.3238079249858856,
+      "cov90": 0.9316239316239316
+    },
+    "cos(i)": {
+      "mae": 0.0865248516201973,
+      "cov90": 0.8931623931623932
+    }
+  },
+  "economics": {
+    "pricing_ref_usd_per_gpu_hour": 0.35,
+    "capex_gpu_seconds": 17.06,
+    "capex_usd": 0.001658,
+    "opex_prep_ms_per_star": 3.735,
+    "opex_cls_gpu_ms_per_star": 0.3757,
+    "opex_sbi_gpu_ms_per_star": 0.1386,
+    "opex_total_ms_per_star": 4.249,
+    "opex_usd_per_1000_stars": 0.000413
+  }
+}

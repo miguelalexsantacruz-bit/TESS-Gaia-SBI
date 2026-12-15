@@ -1,0 +1,50 @@
+{
+  "deliverable": "E7_Cross_Sector_Generalization_S41_to_S54",
+  "timestamp_utc": "2026-12-15T15:47:11.318670+00:00",
+  "transfer_sector": 54,
+  "cameras_ccds_new": [
+    [
+      3,
+      2
+    ]
+  ],
+  "delta_roll_deg": -12.33,
+  "psf_new": {
+    "ax": 1.239852387961713,
+    "ay": 1.1794021828668062,
+    "beta": 2.6124946182834217,
+    "theta": -0.7055821626015164,
+    "dx_wcs": -0.03872248887144858,
+    "dy_wcs": -0.017896519202895575,
+    "w_core": 0.41478983440345985,
+    "sx": 0.5037137423528857,
+    "sy": 0.4173670319817368,
+    "zp_tess": 20.38113974621941,
+    "zp_mad": 0.03652756984367755,
+    "val_r2_median": 0.9826887420400254
+  },
+  "real_sky_consistency": {
+    "n_matched_all": 783,
+    "agree_all": 0.6411,
+    "kappa_all": 0.1239,
+    "n_matched_blind": 332,
+    "agree_blind": 0.6386,
+    "kappa_blind": 0.1198,
+    "spearman_p_c1_blind": 0.3795,
+    "spearman_p_c2_blind": 0.1611
+  },
+  "synthetic_stress_test_zeroshot": {
+    "n_test_cubes": 339,
+    "acc_3cls": 0.6873156342182891,
+    "macro_f1": 0.6879399585921325,
+    "det_any_pr_auc": 0.9155859099223593,
+    "vet_target_pr_auc": 0.9619718127277185,
+    "vet_target_recall_1fpr": 0.7168141592920354,
+    "vet_target_ece": 0.02087005737146973,
+    "subpixel_1vs2_roc_auc": 0.9678909859816743,
+    "fp_neighbor_classified_as_target": 0.07079646017699115,
+    "tarp_mace": 0.01664150615998608,
+    "tarp_ks_p": 0.3850627648372181,
+    "tarp_ecp90": 0.9066814159292035
+  }
+}
