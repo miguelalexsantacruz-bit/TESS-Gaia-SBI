@@ -1,0 +1,20 @@
+# Data archives and heavy intermediates (reproducible via notebooks)
+data/
+*.h5
+*.hdf5
+*.npz
+*.fits
+_archive_legacy/
+
+# Python & Jupyter caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.toc

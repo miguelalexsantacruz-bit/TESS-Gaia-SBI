@@ -60,3 +60,8 @@
 - **Stress Test Zero-Shot (n=339):** Macro-F1=0.6879, Vetting PR-AUC=0.9620, Sub-píxel ROC=0.9679, FP C2->C1=7.08%, TARP MACE=0.0166.
 - **Consistencia Cielo Real (val+test, n=332):** Acuerdo=63.9%, κ=0.120, Spearman P(C1)=0.380 / P(C2)=0.161.
 - **Subsección LaTeX generada:** `E7_cross_sector_s054_latex.tex` + figura `E7_fig3_cross_sector_s054.png`.
+
+### Nota 2026-12-15 — Revisión E8 (Auditoría del Revisor)
+- **Inferencia real sin fuga (`non_single_star = 0` en entrada):** Acuerdo=100.00% en val+test; enriquecimiento externo real de Gaia NSS: C1=33.3% vs C0=20.1%.
+- **Bootstrap agrupado por `host_key` (117 clústeres, 5,000 réplicas):** D vs A Macro-F1=+0.2136 (p=0.0000), FP C2->C1=-0.2222 (p=0.0000).
+- **Figuras regeneradas en inglés (300 DPI):** Guardadas en `results/` y `paper/`.
