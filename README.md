@@ -1,7 +1,7 @@
 # Sub-Pixel Star-Level Eclipse Attribution in TESS (`SpatioTemporalGaiaAttr`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-<!-- Reemplaza esta línea con el badge DOI de Zenodo tras publicar v2.0.0 -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308923.svg)](https://doi.org/10.5281/zenodo.25308923)
 
 Code, reproducible Google Colab notebooks, trained multi-seed model weights, and audited validation artifacts for:
 
@@ -72,3 +72,12 @@ Evaluated strictly zero-shot with frozen Sector 41 weights across two independen
     ├── fig2_real_cygnus_node12.png
     ├── fig3_multifield_real_attribution.png
     └── fig4_cross_sector_s054.png
+@software{santa_cruz_carrion_2026_zenodo,
+  author    = {Santa Cruz Carri{\'o}n, Miguel Alexander},
+  title     = {{TESS-Gaia-SBI (v2.0.0): Sub-Pixel Star-Level Eclipse Attribution in TESS}},
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {v2.0.0},
+  doi       = {10.5281/zenodo.25308923},
+  url       = {https://doi.org/10.5281/zenodo.25308923}
+}
