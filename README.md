@@ -72,8 +72,12 @@ Evaluated strictly zero-shot with frozen Sector 41 weights across two independen
     ├── fig2_real_cygnus_node12.png
     ├── fig3_multifield_real_attribution.png
     └── fig4_cross_sector_s054.png
-
+```
 ## Citation
+
+If you use this code, model weights, or validation benchmark, please cite:
+
+```bibtex
 @software{santa_cruz_carrion_2026_zenodo,
   author    = {Santa Cruz Carri{\'o}n, Miguel Alexander},
   title     = {{TESS-Gaia-SBI (v2.0.0): Sub-Pixel Star-Level Eclipse Attribution in TESS}},
@@ -81,5 +85,6 @@ Evaluated strictly zero-shot with frozen Sector 41 weights across two independen
   publisher = {Zenodo},
   version   = {v2.0.0},
   doi       = {10.5281/zenodo.25308923},
-  url       = {https://doi.org/10.5281/zenodo.25308923}
+  url       = {[https://doi.org/10.5281/zenodo.25308923](https://doi.org/10.5281/zenodo.25308923)}
 }
+```
