@@ -1,0 +1,264 @@
+{
+  "manifest_total": 622,
+  "evaluated_total": 542,
+  "excluded_total": 80,
+  "role_attrition": {
+    "C0_Field_Unbiased": {
+      "manifest": 155,
+      "evaluated": 77,
+      "excluded": 78
+    },
+    "C0_Hard_NonEB_Var": {
+      "manifest": 77,
+      "evaluated": 76,
+      "excluded": 1
+    },
+    "C1_Real_EB": {
+      "manifest": 125,
+      "evaluated": 125,
+      "excluded": 0
+    },
+    "C2_Real_NeighborEB_Sub21": {
+      "manifest": 210,
+      "evaluated": 209,
+      "excluded": 1
+    },
+    "C2_Real_NeighborEB_Wing": {
+      "manifest": 55,
+      "evaluated": 55,
+      "excluded": 0
+    }
+  },
+  "c0_patch_attrition": [
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Auriga_N",
+      "sector": 19,
+      "total": 20,
+      "kept": 20,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Cassiopeia_N",
+      "sector": 17,
+      "total": 20,
+      "kept": 20,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Cepheus_N",
+      "sector": 16,
+      "total": 20,
+      "kept": 9,
+      "excluded": 11
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Dorado_S",
+      "sector": 4,
+      "total": 20,
+      "kept": 3,
+      "excluded": 17
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Eridanus_S",
+      "sector": 4,
+      "total": 20,
+      "kept": 5,
+      "excluded": 15
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Sculptor_S",
+      "sector": 2,
+      "total": 20,
+      "kept": 3,
+      "excluded": 17
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_Tucana_S",
+      "sector": 1,
+      "total": 20,
+      "kept": 2,
+      "excluded": 18
+    },
+    {
+      "true_role": "C0_Field_Unbiased",
+      "provenance": "FieldControl_UrsaMaj_N",
+      "sector": 21,
+      "total": 15,
+      "kept": 15,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_ACV|CP|MCP|ROAM|ROAP|SXARI",
+      "sector": 17,
+      "total": 1,
+      "kept": 1,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_DSCT|GDOR|SXPHE",
+      "sector": 4,
+      "total": 5,
+      "kept": 5,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_DSCT|GDOR|SXPHE",
+      "sector": 16,
+      "total": 1,
+      "kept": 1,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_DSCT|GDOR|SXPHE",
+      "sector": 17,
+      "total": 4,
+      "kept": 4,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_DSCT|GDOR|SXPHE",
+      "sector": 19,
+      "total": 14,
+      "kept": 14,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_RS",
+      "sector": 4,
+      "total": 1,
+      "kept": 1,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_RS",
+      "sector": 19,
+      "total": 1,
+      "kept": 1,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 1,
+      "total": 2,
+      "kept": 2,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 2,
+      "total": 5,
+      "kept": 5,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 4,
+      "total": 10,
+      "kept": 10,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 14,
+      "total": 16,
+      "kept": 15,
+      "excluded": 1
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 16,
+      "total": 2,
+      "kept": 2,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 17,
+      "total": 11,
+      "kept": 11,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 19,
+      "total": 1,
+      "kept": 1,
+      "excluded": 0
+    },
+    {
+      "true_role": "C0_Hard_NonEB_Var",
+      "provenance": "GaiaDR3_SOLAR_LIKE",
+      "sector": 21,
+      "total": 3,
+      "kept": 3,
+      "excluded": 0
+    }
+  ],
+  "vn11_tempvec_unconstrained": {
+    "T": 2.350616017012271,
+    "b1": -0.5737840969355779,
+    "b2": -3.286285689308473,
+    "nll_obj": 0.5661896227273429
+  },
+  "throughput_ms_per_star": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "pp_cpu_7x7": 6.1870108437496185,
+    "pp_cpu_11x11": 13.411992921874116,
+    "gpu_fwd_7x7_1s": 0.19442855208377333,
+    "gpu_fwd_7x7_5s": 0.8557954062501002,
+    "gpu_fwd_11x11_1s": 0.4872450312500831,
+    "gpu_fwd_11x11_5s": 2.422843171874689,
+    "cpu_fwd_7x7_1s": 30.938463562499408,
+    "bls_3000f_cpu": 154.2263528124863,
+    "phys_psf_bls_cpu": 164.9106573749819,
+    "tess_localize_blind_cpu": 168.54048312498549,
+    "tess_localize_catp_cpu": 14.314130312499174
+  },
+  "stress_tests_prod_7x7": {
+    "M11-v4-7x7 Raw": {
+      "two_var_rec_c2": 0.08547008547008547,
+      "two_var_fp_c1": 0.02564102564102564,
+      "two_var_top1_all": 0.5811965811965812,
+      "two_var_top1_nb": 0.6153846153846154,
+      "miss_c0": 0.6837606837606838,
+      "miss_fp_c1": 0.13675213675213677,
+      "miss_c2": 0.1794871794871795,
+      "ooc_c0": 0.6581196581196581,
+      "ooc_fp_c1": 0.0,
+      "ooc_c2": 0.3418803418803419
+    },
+    "M11-v4-7x7 TempSc (T=0.671)": {
+      "two_var_rec_c2": 0.07692307692307693,
+      "two_var_fp_c1": 0.02564102564102564,
+      "two_var_top1_all": 0.5811965811965812,
+      "two_var_top1_nb": 0.6153846153846154,
+      "miss_c0": 0.7350427350427351,
+      "miss_fp_c1": 0.13675213675213677,
+      "miss_c2": 0.1282051282051282,
+      "ooc_c0": 0.7008547008547008,
+      "ooc_fp_c1": 0.0,
+      "ooc_c2": 0.29914529914529914
+    }
+  }
+}
