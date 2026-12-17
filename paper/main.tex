@@ -9,6 +9,8 @@
 \shorttitle{Sub-Pixel Star-Level Eclipse Attribution in TESS}
 \shortauthors{Santa Cruz Carri{\'o}n}
 
+\newcommand{\stk}[2]{\begin{tabular}{@{}c@{}}#1\\[-1pt]#2\end{tabular}}
+
 \begin{document}
 
 \title{Sub-Pixel Star-Level Eclipse Attribution in TESS Using Spatiotemporal Pixel Cubes Conditioned on Gaia DR4 Astrometric Graphs}
@@ -103,25 +105,35 @@ All pairwise statistical contrasts use 5,000-replica host-clustered bootstrap re
 
 \subsection{Sector 41 Blind Benchmark and Strong Physical Baseline} \label{sec:results_bench}
 
-\begin{deluxetable*}{lccccccc}
-\tablecaption{Sector 41 Blind Spatial Test Benchmark ($N_{\mathrm{test}}=351$, 117 Host Clusters) and Non-EB Variability Stress Test ($N=234$). \label{tab:main_bench}}
-\tablehead{
-\colhead{Model} & \colhead{Macro-F1} & \colhead{Vet.\ PR-AUC} & \colhead{Sub-px ROC} & \colhead{$\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$ ($\downarrow$)} & \colhead{Recall C2} & \colhead{Top-1 C2} & \colhead{Non-EB Rej.}
-}
-\startdata
+\begin{table*}[t]
+\centering
+\caption{Sector 41 Blind Spatial Test Benchmark ($N_{\mathrm{test}}=351$, 117 Host Clusters) and Non-EB Variability Stress Test ($N=234$).}
+\label{tab:main_bench}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & Macro-F1 & \stk{Vet.}{PR-AUC} & \stk{Sub-px}{ROC} & \stk{$\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$}{($\downarrow$)} & \stk{Recall}{C2} & \stk{Top-1}{C2} & \stk{Non-EB}{Rej.} \\
+\midrule
 \texttt{1D-BLS} (26f + XGBoost) & 0.6044 & 0.8748 & 0.8894 & 21.37\% & 35.90\% & --- & 45.7\% \\
 \texttt{Spatial-XGB} (40f, Blind) & 0.6347 & 0.9131 & 0.9163 & 10.26\% & 51.28\% & --- & 42.7\% \\
 \texttt{Phys-PSF} (Blind, Bottom-2\%) & 0.5227 & 0.7404 & 0.8554 & 23.93\% & 52.14\% & 42.7\% & 19.7\% \\
-\texttt{Phys-PSF} (BLS, SPOC-DV style) & 0.6685 & 0.9467 & 0.9583 & 6.84\% & 40.17\% & 55.6\% & 47.0\% \\
-\hline
-\texttt{M11-S41} (3-seed mean $\pm$ SD) & 0.7058 $\pm$ 0.0045 & 0.9519 $\pm$ 0.0013 & 0.9608 $\pm$ 0.0063 & 2.28\% $\pm$ 1.31\% & 49.57\% $\pm$ 1.48\% & 59.3\% $\pm$ 1.0\% & 84.6\% $\pm$ 1.5\% \\
+\texttt{Phys-PSF} (BLS, SPOC-DV) & 0.6685 & 0.9467 & 0.9583 & 6.84\% & 40.17\% & 55.6\% & 47.0\% \\
+\midrule
+\texttt{M11-S41} (3-seed mean $\pm$ SD) & $0.7058 \pm 0.0045$ & $0.9519 \pm 0.0013$ & $0.9608 \pm 0.0063$ & $2.28\% \pm 1.31\%$ & $49.57\% \pm 1.48\%$ & $59.3\% \pm 1.0\%$ & $84.6\% \pm 1.5\%$ \\
 \texttt{M11-S41} (3-seed ensemble) & \textbf{0.7146} & \textbf{0.9586} & \textbf{0.9662} & \textbf{1.71\%} & \textbf{52.14\%} & \textbf{62.4\%} & \textbf{85.5\%} \\
-\texttt{M11-MultiSec} (3-seed ensemble) & 0.6986 & 0.9467 & 0.9521 & \textbf{1.71\%} & \textbf{52.14\%} & 60.7\% & 84.2\% \\
-\hline
-\texttt{Phys-PSF} (Oracle Ephemeris Ceiling) & 0.7986 & 0.9794 & 0.9903 & 2.56\% & 62.39\% & 78.6\% & --- \\
-\enddata
-\tablecomments{All models are evaluated on identical spatially disjoint Sector~41 test cubes. \texttt{Non-EB Rej.} measures Class~0 rejection across 234 synthetic rotators and pulsators injected onto blind test hosts (seed 2026). Excluding the 6/117 test hosts within $147''$ of a training host leaves 111 strictly non-overlapping hosts where the \texttt{M11-S41} ensemble achieves Macro-F1 $= 0.7169$, PR-AUC $= 0.9607$, and $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = 0.90\%$.}
-\end{deluxetable*}
+\texttt{M11-MultiSec} (3-seed ens.) & 0.6986 & 0.9467 & 0.9521 & \textbf{1.71\%} & \textbf{52.14\%} & 60.7\% & 84.2\% \\
+\midrule
+\texttt{Phys-PSF} (Oracle Ceiling) & 0.7986 & 0.9794 & 0.9903 & 2.56\% & 62.39\% & 78.6\% & --- \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize \textbf{Note.} All models are evaluated on identical spatially disjoint Sector~41 test cubes. \texttt{Non-EB Rej.} measures Class~0 rejection across 234 synthetic rotators and pulsators injected onto blind test hosts (seed 2026). Excluding the 6/117 test hosts within $147''$ of a training host leaves 111 strictly non-overlapping hosts where the \texttt{M11-S41} ensemble achieves Macro-F1 $= 0.7169$, PR-AUC $= 0.9607$, and $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = 0.90\%$.
+\end{minipage}
+\end{table*}
 
 Table~\ref{tab:main_bench} and Figure~\ref{fig:fig1}(A) summarize the Sector~41 blind test results. Adding robust two-pass detrending and 3,000-frequency BLS ephemerides (\texttt{Phys-PSF BLS}) dramatically strengthens analytical PSF fitting over the raw bottom-2\% baseline, raising Macro-F1 from $0.5227$ to $0.6685$, cutting $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$ from $23.93\%$ to $6.84\%$, and lifting Top-1 C2 localization from $42.7\%$ to $55.6\%$.
 
@@ -141,25 +153,38 @@ Even against this strong physical competitor, the three-seed \texttt{M11-S41} mo
 
 \subsection{Factorial Architectural Ablation} \label{sec:ablation}
 
-\begin{deluxetable*}{lcccccc}
-\tablecaption{Balanced Three-Seed $2\times 2$ Factorial and Auxiliary-Flow Ablation on Sector~41 Blind Test ($N=351$, 117 Clusters). \label{tab:ablation}}
-\tablehead{
-\colhead{Variant / Contrast} & \colhead{Macro-F1} & \colhead{Vet.\ PR-AUC} & \colhead{Sub-px ROC} & \colhead{$\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$} & \colhead{Top-1 C2} & \colhead{Non-EB Rej.}
-}
-\startdata
+\begin{table*}[t]
+\centering
+\caption{Balanced Three-Seed $2\times 2$ Factorial and Auxiliary-Flow Ablation on Sector~41 Blind Test ($N=351$, 117 Clusters).}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Variant / Contrast & Macro-F1 & \stk{Vet.}{PR-AUC} & \stk{Sub-px}{ROC} & \stk{$\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$}{($\downarrow$)} & \stk{Top-1}{C2} & \stk{Non-EB}{Rej.} \\
+\midrule
 \texttt{M00} ($-\mathrm{Grid}, -\mathrm{GNN}$) & $0.6634 \pm 0.0176$ & $0.9355 \pm 0.0080$ & $0.9352 \pm 0.0079$ & $7.98\% \pm 1.03\%$ & $55.6\% \pm 3.9\%$ & $82.3\% \pm 3.9\%$ \\
 \texttt{M10} ($+\mathrm{Grid}, -\mathrm{GNN}$) & $0.6845 \pm 0.0252$ & $0.9462 \pm 0.0040$ & $0.9557 \pm 0.0087$ & $2.28\% \pm 0.99\%$ & $57.0\% \pm 2.6\%$ & $85.6\% \pm 4.3\%$ \\
 \texttt{M01} ($-\mathrm{Grid}, +\mathrm{GNN}$) & $0.6966 \pm 0.0029$ & $0.9499 \pm 0.0054$ & $0.9511 \pm 0.0040$ & $9.12\% \pm 0.49\%$ & $57.3\% \pm 4.4\%$ & $85.3\% \pm 3.4\%$ \\
 \texttt{M11} ($+\mathrm{Grid}, +\mathrm{GNN}$) & $0.7058 \pm 0.0045$ & $0.9519 \pm 0.0013$ & $0.9608 \pm 0.0063$ & $2.28\% \pm 1.31\%$ & $59.3\% \pm 1.0\%$ & $84.6\% \pm 1.5\%$ \\
 \texttt{M11-NoSBI} ($\lambda_{\mathrm{flow}} = 0$) & $0.7043 \pm 0.0110$ & $0.9508 \pm 0.0067$ & $0.9628 \pm 0.0052$ & $1.99\% \pm 0.99\%$ & $59.8\% \pm 2.6\%$ & $86.9\% \pm 3.3\%$ \\
-\hline
-Main Effect: \texttt{grid\_sample} & $+0.0151$ ($p_{\mathrm{Holm}}=0.45$) & $+0.0063$ ($p_{\mathrm{Holm}}=1.00$) & $+0.0151$ ($p_{\mathrm{Holm}}=0.044$) & $\mathbf{-6.27\;\mathrm{pp}}$ ($p_{\mathrm{Holm}}<2\times 10^{-4}$) & $+1.7\;\mathrm{pp}$ & $+1.3\;\mathrm{pp}$ \\
-Main Effect: \texttt{GNN} & $\mathbf{+0.0272}$ ($p_{\mathrm{Holm}}=0.030$) & $+0.0100$ ($p_{\mathrm{Holm}}=0.51$) & $+0.0105$ ($p_{\mathrm{Holm}}=0.51$) & $+0.57\;\mathrm{pp}$ ($p_{\mathrm{Holm}}=1.00$) & $+2.0\;\mathrm{pp}$ & $+1.0\;\mathrm{pp}$ \\
-Interaction ($\mathrm{Grid}\times\mathrm{GNN}$) & $-0.0118$ ($p_{\mathrm{Holm}}=1.00$) & $-0.0087$ ($p_{\mathrm{Holm}}=1.00$) & $-0.0108$ ($p_{\mathrm{Holm}}=1.00$) & $-1.14\;\mathrm{pp}$ ($p_{\mathrm{Holm}}=1.00$) & $+0.6\;\mathrm{pp}$ & $-4.0\;\mathrm{pp}$ \\
-Auxiliary Flow (\texttt{M11} vs.\ \texttt{NoSBI}) & $+0.0014$ ($p_{\mathrm{raw}}=0.83$) & $+0.0011$ ($p_{\mathrm{raw}}=0.77$) & $-0.0020$ ($p_{\mathrm{raw}}=0.54$) & $+0.28\;\mathrm{pp}$ ($p_{\mathrm{raw}}=0.64$) & $-0.6\;\mathrm{pp}$ & $-2.3\;\mathrm{pp}$ \\
-\enddata
-\tablecomments{Main effects and interaction computed from 5,000-replica host-clustered bootstrap across 117 clusters with global Holm--Bonferroni correction over 47 pre-specified tests.}
-\end{deluxetable*}
+\midrule
+Main Effect: \texttt{grid\_sample} & \stk{$+0.0151$}{($p_{\mathrm{H}}=0.45$)} & \stk{$+0.0063$}{($p_{\mathrm{H}}=1.00$)} & \stk{$+0.0151$}{($p_{\mathrm{H}}=0.044$)} & \stk{$\mathbf{-6.27\;\mathrm{pp}}$}{($p_{\mathrm{H}}<2\times 10^{-4}$)} & $+1.7\;\mathrm{pp}$ & $+1.3\;\mathrm{pp}$ \\
+\addlinespace[3pt]
+Main Effect: \texttt{GNN} & \stk{$\mathbf{+0.0272}$}{($p_{\mathrm{H}}=0.030$)} & \stk{$+0.0100$}{($p_{\mathrm{H}}=0.51$)} & \stk{$+0.0105$}{($p_{\mathrm{H}}=0.51$)} & \stk{$+0.57\;\mathrm{pp}$}{($p_{\mathrm{H}}=1.00$)} & $+2.0\;\mathrm{pp}$ & $+1.0\;\mathrm{pp}$ \\
+\addlinespace[3pt]
+Interaction ($\mathrm{Grid}\times\mathrm{GNN}$) & \stk{$-0.0118$}{($p_{\mathrm{H}}=1.00$)} & \stk{$-0.0087$}{($p_{\mathrm{H}}=1.00$)} & \stk{$-0.0108$}{($p_{\mathrm{H}}=1.00$)} & \stk{$-1.14\;\mathrm{pp}$}{($p_{\mathrm{H}}=1.00$)} & $+0.6\;\mathrm{pp}$ & $-4.0\;\mathrm{pp}$ \\
+\addlinespace[3pt]
+Aux.\ Flow (\texttt{M11} vs.\ \texttt{NoSBI}) & \stk{$+0.0014$}{($p_{\mathrm{raw}}=0.83$)} & \stk{$+0.0011$}{($p_{\mathrm{raw}}=0.77$)} & \stk{$-0.0020$}{($p_{\mathrm{raw}}=0.54$)} & \stk{$+0.28\;\mathrm{pp}$}{($p_{\mathrm{raw}}=0.64$)} & $-0.6\;\mathrm{pp}$ & $-2.3\;\mathrm{pp}$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize \textbf{Note.} Main effects and interaction computed from 5,000-replica host-clustered bootstrap across 117 clusters; $p_{\mathrm{H}}$ denotes global Holm--Bonferroni adjusted $p$-values over 47 pre-specified tests.
+\end{minipage}
+\end{table*}
 
 Table~\ref{tab:ablation} and Figure~\ref{fig:fig1}(B) isolate the mechanistic role of each component. Differentiable sub-pixel projection (\texttt{grid\_sample}) accounts for the sharp drop in neighbor-to-target false positives ($\Delta\mathrm{FP} = -6.27\;\mathrm{pp}$, $p_{\mathrm{Holm}} < 2\times 10^{-4}$) and improves sub-pixel ROC-AUC ($+0.0151$, $p_{\mathrm{Holm}} = 0.044$). Edge-conditioned GNN message passing delivers the statistically significant Macro-F1 gain ($+0.0272$, $p_{\mathrm{Holm}} = 0.030$) and compresses cross-seed standard deviation fivefold (from $\pm 0.0252$ in \texttt{M10} to $\pm 0.0045$ in \texttt{M11}). Neither the formal $\mathrm{Grid}\times\mathrm{GNN}$ interaction ($p_{\mathrm{Holm}} = 1.00$) nor the auxiliary RealNVP loss (\texttt{M11} vs.\ \texttt{M11-NoSBI}, all $p_{\mathrm{raw}} \ge 0.21$) produces statistically significant gains; the primary contribution is therefore the spatial \texttt{grid\_sample}+GNN attribution mechanism.
 
@@ -176,19 +201,30 @@ Before turning to unseen Galactic regions, Figure~\ref{fig:fig2} illustrates exa
 
 To evaluate real-sky generalization beyond Cygnus without fine-tuning or PSF recalibration, we assemble a catalog-based validation cohort of $N = 364$ real stars across four independent Galactic fields and unseen TESS sectors: Puppis ($N=142$), Perseus ($N=96$), Vela ($N=63$, Sector~8), and Norma ($N=63$, Sector~12). Each cohort contains four disjoint ground-truth roles anchored to Gaia DR3 variability catalogs \citep{Mowlavi2023}: cataloged on-target EBs ($n=65$, ranking $>0.55$, $P \le 12\;\mathrm{d}$), real neighbor-contaminated stars having a cataloged Gaia DR3 EB within $4''\text{--}21''$ ($n=26$), cataloged real non-EB rotators and pulsators ($n=88$), and unbiased field controls without RUWE or multiplicity filtering ($n=185$). Because class proportions are stratified by design and ground truth inherits Gaia DR3 catalog completeness, we interpret these results as catalog-based independent validation rather than an unbiased sky-population prevalence estimate, and report three distinct operational levels (Table~\ref{tab:realsky} and Figure~\ref{fig:fig3}):
 
-\begin{deluxetable*}{lccccccc}
-\tablecaption{Zero-Shot Real-Sky Validation Across Four Independent Galactic Fields ($N = 364$) and Head-to-Head Multi-Sector Comparison on Vela + Norma ($N = 126$). \label{tab:realsky}}
-\tablehead{
-\colhead{Cohort / Model} & \colhead{L1: ROC / ECE$_{C1}$} & \colhead{L1: Rec.\ C1} & \colhead{L1: Ctrl FP$\to$C1} & \colhead{L2: Drift C0$\to$C2} & \colhead{L2: Abst.\ Prec.\ ($\ge 0.85$)} & \colhead{L3: Top-1 All C2} & \colhead{L3: Top-1 Flag.\ C2}
+\begin{table*}[t]
+\centering
+\caption{Zero-Shot Real-Sky Validation Across Four Independent Galactic Fields ($N = 364$) and Multi-Sector Comparison on Vela + Norma ($N = 126$).}
+\label{tab:realsky}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Cohort / Model & \stk{L1: ROC /}{$\mathrm{ECE}_{\mathrm{C1}}$} & \stk{L1: Recall}{C1} & \stk{L1: Ctrl}{$\mathrm{FP}\to\mathrm{C1}$} & \stk{L2: Drift}{$\mathrm{C0}\to\mathrm{C2}$} & \stk{L2: Abst.\ Prec.}{$P(\mathrm{C2})\ge 0.85$} & \stk{L3: Top-1}{All C2} & \stk{L3: Top-1}{Flagged C2} \\
+\midrule
+4 Fields ($N=364$), \texttt{M11-S41} & 0.920 / 0.041 & \stk{72.3\%}{(47/65)} & \stk{5.4\%}{(10/185)} & \stk{32.6\%}{(89/273)} & \stk{45.5\% (5/11)}{2.2\% drift} & \stk{50.0\%}{(13/26)} & \stk{69.2\%}{(9/13)} \\
+\midrule
+Vela+Norma ($N=126$), \texttt{M11-S41} & 0.921 / 0.027 & \stk{62.5\%}{(10/16)} & \stk{3.3\%}{(3/90)} & \stk{43.1\%}{(44/102)} & \stk{66.7\% (2/3)}{1.0\% drift} & \stk{87.5\%}{(7/8)} & \stk{80.0\%}{(4/5)} \\
+\addlinespace[3pt]
+Vela+Norma ($N=126$), \texttt{M11-MultiSec} & 0.921 / 0.031 & \stk{56.2\%}{(9/16)} & \stk{\textbf{1.1\%}}{\textbf{(1/90)}} & \stk{\textbf{40.2\%}}{\textbf{(41/102)}} & \stk{\textbf{100.0\% (3/3)}}{\textbf{0.0\% drift}} & \stk{50.0\%}{(4/8)} & \stk{60.0\%}{(3/5)} \\
+\bottomrule
+\end{tabular}%
 }
-\startdata
-4 Fields ($N=364$), \texttt{M11-S41} & 0.920 / 0.041 & 72.3\% (47/65) & 5.4\% (10/185) & 32.6\% (89/273) & 45.5\% (5/11; 2.2\% drift) & 50.0\% (13/26) & 69.2\% (9/13) \\
-\hline
-Vela+Norma ($N=126$), \texttt{M11-S41} & 0.921 / 0.027 & 62.5\% (10/16) & 3.3\% (3/90) & 43.1\% (44/102) & 66.7\% (2/3; 1.0\% drift) & 87.5\% (7/8) & 80.0\% (4/5) \\
-Vela+Norma ($N=126$), \texttt{M11-MultiSec} & 0.921 / 0.031 & 56.2\% (9/16) & \textbf{1.1\% (1/90)} & \textbf{40.2\% (41/102)} & \textbf{100.0\% (3/3; 0.0\% drift)} & 50.0\% (4/8) & 60.0\% (3/5) \\
-\enddata
-\tablecomments{Four-field cohort comprises Puppis, Perseus, Vela, and Norma ($n_{\mathrm{C1}}=65$, $n_{\mathrm{C2}}=26$, $n_{\mathrm{ctrl}}=185$, $n_{\mathrm{var}}=88$). Unconditioned Top-2 across all 26 real C2 systems reaches $69.2\%$ ($18/26$). At $P(\mathrm{C2}) \ge 0.95$ across all four fields, \texttt{M11-S41} reaches $71.4\%$ observed C2 precision ($5/7$), $0.7\%$ drift ($2/273$), and $100\%$ exact-star Top-1 ($5/5$).}
-\end{deluxetable*}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize \textbf{Note.} Four-field cohort comprises Puppis, Perseus, Vela, and Norma ($n_{\mathrm{C1}}=65$, $n_{\mathrm{C2}}=26$, $n_{\mathrm{ctrl}}=185$, $n_{\mathrm{var}}=88$). Unconditioned Top-2 across all 26 real C2 systems reaches $69.2\%$ ($18/26$). At $P(\mathrm{C2}) \ge 0.95$ across all four fields, \texttt{M11-S41} reaches $71.4\%$ observed C2 precision ($5/7$), $0.7\%$ drift ($2/273$), and $100\%$ exact-star Top-1 ($5/5$).
+\end{minipage}
+\end{table*}
 
 \begin{figure*}[t]
     \centering
