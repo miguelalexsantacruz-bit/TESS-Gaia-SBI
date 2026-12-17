@@ -1,40 +1,37 @@
-# Sub-Pixel Star-Level Eclipse Attribution in TESS (`SpatioTemporalGaiaAttr`)
+# Sub-Pixel Star-Level Eclipse Attribution in TESS (`SpatioTemporalGaiaAttr v4.0.0`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308923.svg)](https://doi.org/10.5281/zenodo.25308923)
 
-Code, reproducible Google Colab notebooks, trained three-seed model checkpoints (`M11-S41` and `M11-MultiSec`), and audited validation artifacts for:
+Code, reproducible Google Colab notebooks, trained multi-camera five-seed checkpoints (`M11-v4-7x7` and `M11-v4-11x11`), cryptographically sealed 542-star blind real-sky lockbox manifest, and audited validation artifacts for:
 
 > **Sub-Pixel Star-Level Eclipse Attribution in TESS Using Spatiotemporal Pixel Cubes Conditioned on Gaia DR4 Astrometric Graphs**  
 > Miguel Alexander Santa Cruz Carrión (Universidad Nacional Mayor de San Marcos, Lima, Peru; ORCID: `0009-0002-6970-1211`)
 
 ---
 
-## Key Verified Results (`v3.0.0`)
+## Headline Verified Results (`v4.0.0`)
 
-### 1. Sector 41 Blind Spatial Test Benchmark ($N_{\mathrm{test}} = 351$, 117 Host Clusters) & Non-EB Stress Test ($N = 234$)
+### 1. Blind 542-Star Real-Sky Lockbox (16 Unseen TESS Sectors, All 4 Cameras; SHA-256 Sealed)
 
-| Model | Macro-F1 | Vet. PR-AUC | Sub-px ROC | FP C2 → C1 ($\downarrow$) | Recall C2 | Top-1 C2 | Non-EB Rej. |
+| Method | C1 ROC-AUC | C1 Recall | FP → C1 (Ctrl / Var / S21) | Sub-21" Rec. C2 | C0 → C2 Drift ($\downarrow$) | Sub-21" Top-1 ($n=209$) | Detached ($m<0.5$) / Contact ($m\ge 0.5$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `1D-BLS` (26f + XGBoost) | 0.6044 | 0.8748 | 0.8894 | 21.37% | 35.90% | — | 45.7% |
-| `Spatial-XGB` (40f, Blind) | 0.6347 | 0.9131 | 0.9163 | 10.26% | 51.28% | — | 42.7% |
-| `Phys-PSF` (Blind, Bottom-2%) | 0.5227 | 0.7404 | 0.8554 | 23.93% | 52.14% | 42.7% | 19.7% |
-| `Phys-PSF` (BLS, SPOC-DV style) | 0.6685 | 0.9467 | 0.9583 | 6.84% | 40.17% | 55.6% | 47.0% |
-| **`M11-S41` (3-seed mean ± SD)** | **0.7058 ± 0.0045** | **0.9519 ± 0.0013** | **0.9608 ± 0.0063** | **2.28% ± 1.31%** | **49.57% ± 1.48%** | **59.3% ± 1.0%** | **84.6% ± 1.5%** |
-| **`M11-S41` (3-seed ensemble)** | **0.7146** | **0.9586** | **0.9662** | **1.71%** | **52.14%** | **62.4%** | **85.5%** |
-| **`M11-MultiSec` (4-sector ens.)** | **0.6986** | **0.9467** | **0.9521** | **1.71%** | **52.14%** | **60.7%** | **84.2%** |
-| `Phys-PSF` (Oracle Ephemeris Ceiling) | 0.7986 | 0.9794 | 0.9903 | 2.56% | 62.39% | 78.6% | — |
+| `Nearest Neighbor` | — | — | — | — | — | 54.5% [47.8–61.2%] | 43.9% / 48.7% |
+| `Phys-PSF (BLS)` | **0.858** | 74.4% | **0.0% / 0.0% / 19.6%** | 52.6% | **0.7%** | 70.8% [64.3–76.6%] | 54.4% / **81.3%** |
+| `TESS-Localize (Blind)` | 0.811 | 64.8% | 0.0% / 1.3% / **16.7%** | 51.7% | 1.3% | 69.4% [62.8–75.2%] | 56.1% / 78.0% |
+| `TESS-Localize (CatP*)` | — | 76.0% | 0.0% / 1.3% / 23.9% | 71.8% | 1.3% | 70.3% [63.8–76.1%] | 57.0% / 78.7% |
+| `M11-S41 (v3, 1-sec)` | 0.826 | 63.2% | 5.2% / 3.9% / 28.2% | 36.8% | 44.4% | 67.5% [60.8–73.5%] | — |
+| **`M11-v4-7x7 (TempSc)`** | 0.843 | 72.8% | 1.3% / 2.6% / 24.4% | 49.8% | 7.2% | 69.9% [63.3–75.7%] | **71.1%** / 64.0% |
+| **`M11-v4-11x11 (Cal)`** | 0.853 | **77.6%** | 3.9% / 10.5% / 28.2% | 47.4% | 14.4% | **70.8%** [64.3–76.6%] | **74.6%** / 62.7% |
 
-### 2. Unified Cross-Sector Transfer (Sector 41 → Sector 54)
+- **Physical complementarity:** `M11-v4-11x11` outperforms `Phys-PSF (BLS)` by **+20.2 pp** and blind `TESS-Localize` by **+18.5 pp** on narrow, transit-like detached binaries ($m < 0.5$, $n = 114$), while analytical fitters excel on continuous contact/semi-detached binaries ($m \ge 0.5$, $n = 150$) and retain lower unthresholded false-positive rates.
+- **Sixfold real-sky drift reduction:** Multi-camera training with 116 real non-EB hard negatives and validation temperature scaling compresses real-sky `C0 → C2` drift from `44.4%` (`v3`) to `7.2%` (`TempSc`) and `0.7%` (`TempVec`).
 
-- **Synthetic zero-shot S54 ($N = 297$, 99 blind hosts):** `M11-MultiSec` eliminates single-sector degradation (`Macro-F1: 0.6614 → 0.7227`, `FP: 3.03% → 2.02%`, `PR-AUC: 0.9638 → 0.9705`).
-- **Real-sky S41 → S54 stability ($N = 305$ blind Cygnus targets):** `M11-MultiSec` raises agreement (`54.8% → 68.9%`), more than doubles Cohen's $\kappa$ (`0.126 → 0.273`), and boosts rank correlations ($\rho_{C1}: 0.579 \to 0.715$, $\rho_{C2}: 0.355 \to 0.555$).
+### 2. Sector 41 Benchmark (10 Seeds, 4-Fold Spatial CV & Full Branch Ablations)
 
-### 3. Zero-Shot Four-Field Real-Sky Validation (Puppis, Perseus, Vela, Norma; $N = 364$)
-
-- **Level 1 (On-Target Vetting):** `ROC-AUC = 0.920`, `ECE = 0.041`, Recall `72.3%` (`47/65`), unbiased-control FP `5.4%` (`10/185`). On Vela+Norma, `M11-MultiSec` cuts control FP threefold (`3.3% → 1.1%`).
-- **Level 2 (Neighbor Detection & Abstention):** Unthresholded `C0 → C2` drift (`32.6%`) is compressed to `5.9%` (`30.4%` precision) at $P(\mathrm{C2}) \ge 0.75$ and `0.7%` (`71.4%` precision) at $P(\mathrm{C2}) \ge 0.95$; on Vela+Norma, `M11-MultiSec` reaches `100.0%` precision (`3/3`, `0.0%` drift) at $P(\mathrm{C2}) \ge 0.85$.
-- **Level 3 (Exact-Star Localization):** `50.0%` (`13/26`) unconditioned Top-1 (`69.2%` Top-2), `69.2%` (`9/13`) among flagged neighbors, and `100.0%` (`7/7`) at $P(\mathrm{C2}) \ge 0.75$.
+- **10-seed `M11-v4-S41` (460,466 params, no RealNVP):** `Macro-F1 = 0.7530 ± 0.0173` (ensemble `0.7741`), `Vet. PR-AUC = 0.9835`, `Top-1 C2 = 73.5%`, `Non-EB Rej. = 90.6%`.
+- **4-Fold Spatial CV:** `Macro-F1 = 0.7372 ± 0.0122`, `FP = 4.43% ± 2.59%`, `Top-1 = 68.8%`.
+- **Branch Ablations:** `grid_sample` (`-0.103` F1, `-26.7 pp` Top-1) and per-pixel `TCN` (`-0.066` F1) dominate; `GNN` is statistically neutral once two-pass detrending is applied.
 
 ---
 
@@ -47,12 +44,12 @@ sha256sum -c CHECKSUMS_SHA256.txt
 ## Citation
 
 ```bibtex
-@software{santa_cruz_carrion_2026_zenodo,
+@software{santa_cruz_carrion_2026_zenodo_v4,
   author    = {Santa Cruz Carri{\'o}n, Miguel Alexander},
-  title     = {{TESS-Gaia-SBI (v3.0.0): Sub-Pixel Star-Level Eclipse Attribution in TESS}},
+  title     = {{TESS-Gaia-SBI (v4.0.0): Sub-Pixel Star-Level Eclipse Attribution in TESS}},
   year      = 2026,
   publisher = {Zenodo},
-  version   = {v3.0.0},
+  version   = {v4.0.0},
   doi       = {10.5281/zenodo.25308923},
   url       = {https://doi.org/10.5281/zenodo.25308923}
 }

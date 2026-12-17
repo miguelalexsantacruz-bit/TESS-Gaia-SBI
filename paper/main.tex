@@ -6,10 +6,10 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 
+\newcommand{\stk}[2]{\begin{tabular}{@{}c@{}}#1\\[-1pt]#2\end{tabular}}
+
 \shorttitle{Sub-Pixel Star-Level Eclipse Attribution in TESS}
 \shortauthors{Santa Cruz Carri{\'o}n}
-
-\newcommand{\stk}[2]{\begin{tabular}{@{}c@{}}#1\\[-1pt]#2\end{tabular}}
 
 \begin{document}
 
@@ -20,7 +20,7 @@
 \email{miguel.santacruz1@unmsm.edu.pe}
 
 \begin{abstract}
-The coarse pixel scale ($21''\,\mathrm{pixel}^{-1}$) of the Transiting Exoplanet Survey Satellite (TESS) causes severe photometric blending in crowded Galactic fields, where unresolved background eclipsing binaries (BEBs) mimic on-target signals. We present \texttt{SpatioTemporalGaiaAttr}, a multimodal neural architecture that performs ephemeris-free, star-level sub-pixel eclipse attribution by fusing per-pixel $5\times 5$ high-frequency-normalized time series, 2D spatial difference maps, differentiable sub-pixel projection (\texttt{grid\_sample}), and an edge-conditioned Graph Neural Network (GNN) over local Gaia DR4 stellar catalogs. The network outputs a 33-class distribution directly over up to 32 Gaia stars plus a null class trained with synthetic non-eclipsing rotators and pulsators, alongside an optional auxiliary normalizing flow. On a spatially disjoint Sector~41 Cygnus--Kepler benchmark ($N_{\mathrm{test}} = 351$, 117 host clusters; empirical PSF $R^2 = 0.952$), a three-seed average (\texttt{M11-S41}) achieves Macro-F1 $= 0.706 \pm 0.005$ (ensemble $0.715$), neighbor-to-target false-positive rate $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = 2.3\% \pm 1.3\%$ ($1.7\%$ ensemble), neighbor recall $49.6\% \pm 1.5\%$, exact-star Top-1 neighbor localization $59.3\% \pm 1.0\%$ ($62.4\%$ ensemble), and $84.6\% \pm 1.5\%$ rejection of synthetic rotators and pulsators ($N = 234$). It significantly outperforms a 40-feature spatial centroid/difference-image XGBoost baseline ($\Delta\mathrm{Macro\text{-}F1} = +0.071$, $\Delta\mathrm{FP} = -8.0\;\mathrm{pp}$; Holm--Bonferroni $p_{\mathrm{Holm}} < 2\times 10^{-4}$), and also improves over a detrended BLS-guided analytical PSF fitter (\texttt{Phys-PSF BLS}; $\Delta\mathrm{FP} = -4.6\;\mathrm{pp}$, unadjusted $p = 0.040$; non-EB rejection $84.6\%$ vs.\ $47.0\%$). A balanced $2\times 2$ ablation establishes that \texttt{grid\_sample} drives false-positive suppression ($-6.3\;\mathrm{pp}$, $p_{\mathrm{Holm}} < 2\times 10^{-4}$) and GNN message passing increases Macro-F1 ($+0.027$, $p_{\mathrm{Holm}} = 0.030$), whereas formal interaction and auxiliary flow regularization are statistically neutral. Evaluated zero-shot across four independent Galactic fields (Puppis, Perseus, Vela, and Norma; $N = 364$ real stars), we separate three operational regimes: (i) on-target vetting generalizes reliably ($\mathrm{ROC\text{-}AUC} = 0.920$, $\mathrm{ECE} = 0.041$, $72.3\%$ recall, $5.4\%$ unbiased-control FP); (ii) unthresholded neighbor flagging exhibits sector-dependent drift ($32.6\%$ $\mathrm{C0}\to\mathrm{C2}$, $12.4\%$ raw observed precision), which probabilistic abstention at $P(\mathrm{C2}) \ge 0.75\text{--}0.95$ compresses to $5.9\%\text{--}0.7\%$ drift and $30.4\%\text{--}71.4\%$ precision; and (iii) exact-star localization achieves $50.0\%$ ($13/26$) unconditioned Top-1 ($69.2\%$ Top-2), $69.2\%$ ($9/13$) among flagged neighbors, and $100\%$ ($7/7$) at $P(\mathrm{C2}) \ge 0.75$, while pinpointing a real $48.39''$ Cygnus contaminant to its exact Gaia node in both Sectors~41 and 54. Training on four diverse TESS sectors with randomized PSFs and scattered-light ramps (\texttt{M11-MultiSec}) eliminates synthetic Sector~41$\to$54 degradation ($\mathrm{Macro\text{-}F1} = 0.661 \to 0.723$) and more than doubles real-sky cross-sector stability (Cohen's $\kappa = 0.126 \to 0.273$, $N = 305$), while showing that residual real-sky C2 drift makes calibrated abstention essential for operational deployment.
+The coarse pixel scale ($21''\,\mathrm{pixel}^{-1}$) of the Transiting Exoplanet Survey Satellite (TESS) causes severe photometric blending in crowded fields, where unresolved background eclipsing binaries (BEBs) mimic on-target signals. We present \texttt{SpatioTemporalGaiaAttr}, a 460,466-parameter multimodal neural architecture that performs ephemeris-free, star-level sub-pixel eclipse attribution directly from TESS $7\times 7$ or $11\times 11$ Full-Frame Image pixel cubes conditioned on local Gaia DR4 astrometric graphs. The network fuses per-pixel dilated Temporal Convolutional Networks (TCNs), 2D spatial difference encoders, differentiable sub-pixel feature projection (\texttt{grid\_sample}), and edge-conditioned graph attention to output a 33-class probability distribution over up to 32 Gaia stars plus a null class trained with real and synthetic non-eclipsing variables. On a spatially disjoint Sector~41 Cygnus--Kepler benchmark ($N_{\mathrm{test}}=351$, 117 quiet host clusters), a 10-seed \texttt{M11-v4} average reaches Macro-F1 $= 0.753 \pm 0.017$ (ensemble $0.774$), vetting PR-AUC $= 0.982 \pm 0.004$, exact-star Top-1 neighbor localization $70.6\% \pm 2.0\%$ ($73.5\%$ ensemble), and $87.1\% \pm 6.9\%$ synthetic non-EB rejection, with four-fold spatial cross-validation stability of Macro-F1 $= 0.737 \pm 0.012$. Complete branch ablations identify \texttt{grid\_sample} ($-0.103$ F1, $-26.7\;\mathrm{pp}$ Top-1) and the temporal TCN ($-0.066$ F1) as the dominant performance drivers, while graph message passing is statistically neutral once two-pass detrending is applied. To eliminate post-hoc tuning bias, we seal a strictly blind real-sky lockbox of $N = 542$ stars across 16 unseen TESS sectors and all four cameras (anchored to \citet{Prsa2022} TESS EBs and Gaia DR3 variability catalogs: $209$ sub-$21''$ contaminants, $55$ wing contaminants at $21''\text{--}50''$, $125$ on-target EBs, $76$ real non-EB variables, and $77$ unbiased controls) and benchmark five-seed multi-camera \texttt{M11-v4} ensembles (calibrated solely on separate validation fields) directly against \texttt{Phys-PSF (BLS)}, \texttt{TESS-Localize}, and catalog heuristics. On the $n = 209$ sub-$21''$ lockbox contaminants, ephemeris-free \texttt{M11-v4} ($69.9\%\text{--}71.8\%$ exact-star Top-1) statistically matches \texttt{Phys-PSF (BLS)} ($70.8\%$, $p = 0.81\text{--}1.00$), blind \texttt{TESS-Localize} ($69.4\%$), and period-known \texttt{TESS-Localize} ($70.3\%$), while outperforming nearest-neighbor attribution by $+15.3\text{--}16.3\;\mathrm{pp}$ ($p \le 4\times 10^{-4}$). Stratified by eclipse morphology, a sharp physical complementarity emerges: \texttt{M11-v4-11x11} dominates narrow, transit-like detached binaries ($m < 0.5$, $n = 114$) at $74.6\%$ Top-1 versus $54.4\%$ for \texttt{Phys-PSF (BLS)} ($+20.2\;\mathrm{pp}$, $p < 2\times 10^{-4}$) and $56.1\%$ for blind \texttt{TESS-Localize} ($p < 2\times 10^{-4}$), whereas harmonic/PSF fitters outperform on continuous semi-detached and contact binaries ($m \ge 0.5$, $n = 150$: $78.0\%\text{--}81.3\%$ vs.\ $62.7\%\text{--}64.0\%$). Multi-camera training with real hard negatives and validation temperature scaling slashes real-sky $\mathrm{C0}\to\mathrm{C2}$ drift sixfold ($44.4\% \to 7.2\%$) and achieves $87.5\%$ Top-1 among true detections at $P(\mathrm{C2}) \ge 0.95$ ($34.4\%$ recall, $48.0\%$ precision at $5\%$ sky prevalence), while classical physical fitters retain lower unthresholded false-positive rates ($0.7\%\text{--}1.3\%$) and conformal coverage degrades under cross-sector shift ($76.9\%$ vs.\ $90\%$ nominal). These results establish a clear hybrid vetting architecture pairing fast ephemeris-free neural attribution for detached blends with analytical PRF fitting for sinusoidal binaries.
 \end{abstract}
 
 \keywords{Eclipsing binary stars (444) --- Time series analysis (1916) --- Astronomical techniques (1684) --- Neural networks (1933) --- Astrometry (80)}
@@ -29,86 +29,75 @@ The coarse pixel scale ($21''\,\mathrm{pixel}^{-1}$) of the Transiting Exoplanet
 \section{Introduction} \label{sec:intro}
 % ==============================================================================
 
-The Transiting Exoplanet Survey Satellite \citep[TESS;][]{Ricker2015} monitors nearly the entire sky with four wide-field optical cameras at a plate scale of $21''\,\mathrm{pixel}^{-1}$. In low-latitude Galactic fields, a single $3\times 3$ photometric aperture routinely encompasses several stars down to $G \lesssim 19$, making blended background eclipsing binaries (BEBs) the dominant astrophysical false positive in transit and eclipsing-binary (EB) surveys \citep{Bryson2013,Prsa2022}.
+The Transiting Exoplanet Survey Satellite \citep[TESS;][]{Ricker2015} monitors nearly the entire sky with four wide-field optical cameras at a plate scale of $21''\,\mathrm{pixel}^{-1}$. In crowded low-latitude fields, a single $3\times 3$ photometric aperture routinely blends flux from multiple stars down to $G \lesssim 19$, making unresolved background eclipsing binaries (BEBs) the primary astrophysical false positive in transit and eclipsing-binary (EB) surveys \citep{Bryson2013,Prsa2022}.
 
-Classical vetting pipelines resolve spatial blends via difference-image centroiding and pixel-response-function fitting \citep{Twicken2018,HigginsBell2023} or Bayesian flux-dilution validation \citep{Giacalone2021}. These methods are physically transparent and highly accurate when an accurate transit ephemeris $(P, T_0, D)$ is already available, as demonstrated by \texttt{TESS-Localize} \citep{HigginsBell2023} and Kepler/TESS Data Validation \citep{Twicken2018}. However, in crowded fields with strong scattered-light ramps or shallow diluted dips, one-dimensional Box Least Squares \citep[BLS;][]{Kovacs2002} searches often fail to isolate the contaminating ephemeris, degrading downstream difference imaging. Conversely, deep-learning vetters such as \texttt{AstroNet} and \texttt{ExoMiner} \citep{Shallue2018,Yu2019,Valizadegan2022,Tey2023} operate primarily on phase-folded 1D light curves and scalar centroid summaries, losing the full 2D spatiotemporal structure needed to attribute an eclipse directly to a specific contaminating neighbor.
+Classical vetting resolves spatial blends through difference-image centroiding and pixel-response-function (PRF) fitting \citep{Twicken2018,HigginsBell2023} or Bayesian flux-dilution modeling \citep{Giacalone2021}. When a reliable ephemeris $(P, T_0, D)$ or oscillation frequency is available, tools such as \texttt{TESS-Localize} \citep{HigginsBell2023} and Kepler/TESS Data Validation \citep{Twicken2018} achieve high physical precision. However, shallow or narrow detached eclipses diluted inside crowded apertures frequently evade 1D Box Least Squares \citep[BLS;][]{Kovacs2002} periodograms, while deep-learning vetters such as \texttt{AstroNet} and \texttt{ExoMiner} \citep{Shallue2018,Yu2019,Valizadegan2022,Tey2023} rely primarily on phase-folded 1D light curves and scalar centroid summaries rather than star-level 2D spatiotemporal attribution.
 
-In this work we address blind, ephemeris-free, star-level sub-pixel eclipse attribution directly from raw $7\times 7$ TESS Full-Frame Image (FFI) pixel cubes conditioned on local Gaia DR4 astrometric graphs. Our contributions are fourfold:
+We investigate blind, ephemeris-free, star-level sub-pixel eclipse attribution directly from raw TESS Full-Frame Image (FFI) pixel cubes ($7\times 7$ and $11\times 11$) conditioned on local Gaia DR4 astrometric graphs. Specifically, we:
 \begin{enumerate}
-    \item We formulate star-level attribution as a unified 33-class distribution over up to 32 Gaia DR4 stars inside the $7\times 7$ cutout plus an explicit null class trained with synthetic rotators, pulsators, and scattered-light ramps, recovering 3-class vetting probabilities by exact marginalization.
-    \item We benchmark \texttt{SpatioTemporalGaiaAttr} on a spatially disjoint Sector~41 Cygnus--Kepler field against both tabular baselines (\texttt{1D-BLS}, 40-feature \texttt{Spatial-XGB}) and physical analytical PSF fitters---including a detrended BLS-guided \texttt{Phys-PSF (BLS)} rival and an ephemeris-known \texttt{Phys-PSF (Oracle)} ceiling---and dissect architectural contributions via a balanced three-seed $2\times 2$ factorial ablation with host-clustered bootstrap inference and Holm--Bonferroni multiplicity control \citep{Holm1979}.
-    \item We quantify zero-shot real-sky transfer across four independent Galactic fields (Puppis, Perseus, Vela, and Norma; $N = 364$ real stars) drawn from Gaia DR3 variability catalogs \citep{GaiaDR32023,Mowlavi2023}, separating on-target vetting, neighbor-contamination detection, and exact-star localization, and introducing calibrated probabilistic abstention for uncertain neighbor flags.
-    \item We test whether cross-sector instability stems from single-sector overfitting by training a four-sector domain-randomized variant (\texttt{M11-MultiSec}) and comparing it head-to-head against the single-sector ensemble (\texttt{M11-S41}) on unified Sector~41$\to$54 synthetic and real-sky benchmarks.
+    \item Present \texttt{SpatioTemporalGaiaAttr} (\texttt{v4}), a 460,466-parameter architecture trained without auxiliary normalizing-flow terms (relegated to Appendix~\ref{app:flow} after proving statistically neutral), evaluated with 10 random seeds, 4-fold spatial cross-validation, complete branch ablations, and boundary stress tests (simultaneous two-variable blends, missing catalog sources, and out-of-cutout contaminants).
+    \item Compare $7\times 7$ versus $11\times 11$ cutouts under leave-one-sector-out validation (Sector~13) and train five-seed multi-camera ensembles (\texttt{M11-v4-7x7}, \texttt{M11-v4-11x11}) across all four TESS cameras incorporating 116 real non-EB variable cutouts as hard negatives and full-cutout neighbor injection radii ($4''\text{--}65''$).
+    \item Establish a strictly blind, cryptographically sealed real-sky lockbox of $N = 542$ stars across 16 unseen TESS sectors and all four cameras (including $209$ sub-$21''$ and $55$ wing contaminants anchored to \citealt{Prsa2022}), evaluating \texttt{M11-v4} calibrated via validation-only temperature scaling \citep{Guo2017} and split conformal prediction \citep{Angelopoulos2023} directly against \texttt{Phys-PSF (BLS)}, \texttt{TESS-Localize}, and catalog heuristics, including realistic low-prevalence reweighting.
 \end{enumerate}
 
 % ==============================================================================
-\section{Data, Physical Simulator, and Experimental Hygiene} \label{sec:data}
+\section{Data, Physical Simulator, and Strict Sector Partitioning} \label{sec:data}
 % ==============================================================================
 
-\subsection{Sector 41 Cygnus--Kepler Field and Strict Spatial Splitting}
-Our primary benchmark uses 800 target stars ($T \in [10.0, 14.5]$) observed in TESS Sector~41 (10-minute FFI binned to 30-minute cadence, $T_{\mathrm{cad}} \approx 1{,}100$) within a $1^\circ$ Cygnus--Kepler region overlapping the \textit{Kepler} EB catalog \citep{Kirk2016}. For every target, we extract a $7\times 7$ pixel cube centered on the nominal target pixel and query Gaia DR4 within the cutout footprint, propagating proper motions to the TESS observation epoch and projecting continuous sub-pixel coordinates $(x_k, y_k)$ through the sector WCS.
+\subsection{Sector 41 Cygnus--Kepler Field and Host Selection}
+Our controlled simulation benchmark starts from 800 TESS Sector~41 target stars ($T \in [10.0, 14.5]$, 10-minute FFI binned to 30-minute cadence, $T_{\mathrm{cad}} \approx 1{,}100$) within a $1^\circ$ Cygnus--Kepler field overlapping \citet{Kirk2016}. Filtering the 800 targets by our quiet-host variability criterion (24.5\,hr median-filtered $\mathrm{MAD} \le 1.2\%$ and 1st-percentile drop $\ge -4.5\%$) and requiring at least one Gaia DR4 neighbor within $21''$ retains exactly \textbf{528 quiet hosts}, partitioned strictly by sky quadrant into two training quadrants (300 hosts: Tile~0 with 166, Tile~1 with 134), one validation quadrant (Tile~2: 111 hosts, $N_{\mathrm{val}} = 333$), and one blind test quadrant (Tile~3: 117 hosts, $N_{\mathrm{test}} = 351$). A geometric boundary audit confirms a median distance of $710.1''$ ($33.8\;\mathrm{px}$) from test to nearest training hosts (minimum $25.8''$); only $6/117$ ($5.1\%$) test hosts fall within one $7\times 7$ cutout width ($<147''$) of a training host, and excluding them slightly improves test performance.
 
-To prevent scattered-light, background-gradient, or shared-neighbor leakage, targets are partitioned strictly by sky quadrant: two quadrants for training (300 quiet host stars), one for validation (111 hosts, $N_{\mathrm{val}} = 333$), and one for blind testing (117 hosts, $N_{\mathrm{test}} = 351$). A geometric border audit confirms that the median distance from test hosts to the nearest training host is $710.1''$ ($33.8\;\mathrm{px}$), with a minimum boundary separation of $25.8''$ ($1.23\;\mathrm{px}$). Only $6/117$ ($5.1\%$) test hosts lie within one $7\times 7$ cutout width ($<147''$) of a training host ($3/117 = 2.6\%$ within $5\times 5$, $<105''$). Excluding those six boundary clusters leaves 111 strictly non-overlapping test hosts and slightly improves ensemble performance (Section~\ref{sec:results_bench}), confirming zero spatial leakage.
+\subsection{Physical Injection Model and Boundary Stress Suites}
+All forward simulations (\texttt{v4\_core.py}) calibrate an analytical rotated elliptical Gaussian-core plus Moffat-wing PSF on isolated Sector~41 stars ($\sigma_x = 0.562$, $\sigma_y = 0.448$, $a_x = 1.480$, $a_y = 1.150$, $\beta = 2.65$, $w_{\mathrm{core}} = 0.72$, $\theta = 31.5^\circ$, $\mathrm{ZP} = 20.44$; empirical $R^2 = 0.952$ integrated on a $5\times 5$ sub-pixel grid). Each injected EB draws log-uniform period $P \in [0.45, 11.5]\;\mathrm{d}$, duration fraction $D/P \in [0.015, 0.22]$ scaled by $P^{-0.25}$, log-uniform primary depth $\delta_1 \in [0.7\%, 35\%]$, secondary depth ratio $\delta_2/\delta_1 \in [0, 0.90]$ (78\% presence), eccentric secondary phase $\phi_2 \sim \mathcal{N}(0.5, 0.08)$ (45\% eccentric), impact parameter $b \in [0, 0.82]$, and quadratic limb-darkening coefficients $u_1 \in [0.10, 0.60]$, $u_2 \in [0, 0.35]$:
+\begin{equation}
+    I(\mu) = 1 - u_1(1 - \mu) - u_2(1 - \mu)^2, \quad \mu = \sqrt{1 - b^2 - (1-b^2)x^2},
+\end{equation}
+with ingress/egress tapering $(1-x^2)^{0.45+0.40b}$ for normalized eclipse phase $|x| < 1$ and optional weak ellipsoidal modulation for $P < 2.5\;\mathrm{d}$. Out-of-eclipse fidelity against real cadences yields a Random Forest discriminator $\mathrm{ROC\text{-}AUC} = 0.569$.
 
-\subsection{Empirical PSF Calibration and Forward Injection}
-We calibrate an analytical rotated elliptical Gaussian-core plus Moffat-wing PSF model on isolated stars in Sector~41, achieving $R^2 = 0.952$ against stacked real stellar profiles with photometric zero point $\mathrm{ZP} = 20.44$. Quiet host backgrounds are selected using a 24.5\,hr median-filtered robust scatter criterion ($\mathrm{MAD} \le 1.2\%$, 1st-percentile drop $\ge -4.5\%$). For each host cluster, the official benchmark generates a balanced triplet:
+In addition to the 351-cube Sector~41 test set, we evaluate four diagnostic stress tests on the 117 blind test hosts: (i) an in-distribution 234-cube synthetic non-EB suite (spot-modulated rotators, multi-periodic pulsators, and pure ellipsoidal variables injected onto targets and $\le 21''$ neighbors), noting that true non-circular non-EB rejection is tested separately on real Gaia DR3 variables in Section~\ref{sec:lockbox}; (ii) simultaneous two-variable blends (target rotator + neighbor EB); (iii) missing-catalog contaminants (EB injected onto a neighbor whose Gaia node is removed from the graph); and (iv) out-of-cutout contaminants injected at $3.8\;\mathrm{px}$ ($80''$) outside the $7\times 7$ edge.
+
+\subsection{Disjoint Multi-Camera Training, Validation, and Blind Lockbox Partition}
+To eliminate post-hoc tuning leakage across sky regions and instruments, TESS sectors are partitioned into three strictly disjoint sets with zero overlap:
 \begin{itemize}
-    \item \textbf{Class 0 (Null / Non-EB):} Unmodified quiet host cube ($k_{\mathrm{true}} = 32$).
-    \item \textbf{Class 1 (On-Target EB):} Physical eccentric eclipsing binary injected at the target star's exact Gaia DR4 sub-pixel position $(x_0, y_0)$ ($k_{\mathrm{true}} = 0$).
-    \item \textbf{Class 2 (Sub-Pixel Neighbor EB):} Physical EB injected at a real Gaia DR4 neighbor $k \in \{1, \dots, 31\}$ within $\le 21''$ ($1\;\mathrm{px}$) of the target ($k_{\mathrm{true}} = k$).
+    \item \textbf{Training Pool (\texttt{TRAIN\_SECTORS} $= \{6, 9, 10, 11, 13, 15, 41\}$):} 300 Sector~41 hosts ($7\times 7$) plus 299 native $11\times 11$ quiet hosts spanning all four TESS cameras (Cam~1: 63, Cam~2: 124, Cam~3: 75, Cam~4: 37) and 116 real $11\times 11$ non-EB variable cutouts from Gaia DR3 (Cam~1: 28, Cam~2: 34, Cam~3: 38, Cam~4: 16; comprising 51 $\delta$\,Sct/$\gamma$\,Dor/SX\,Phe, 47 solar-like rotators, 11 RS\,CVn, 4 RR\,Lyr, and 3 chemically peculiar variables) located $>60''$ from cataloged EBs.
+    \item \textbf{Real-Sky Validation (\texttt{VAL\_SECTORS} $= \{7, 8, 12, 18, 34, 39, 54, 58, 59, 61\}$):} The previously inspected four-field cohort ($N = 364$: Puppis in Sectors~34, 61; Perseus in Sectors~18, 58, 59; Vela in Sector~8; Norma in Sector~39) plus Sector~54 Cygnus re-observations ($N = 305$). All model-selection decisions, \texttt{Phys-PSF (BLS)} thresholds, temperature-scaling parameters, and conformal quantiles are fitted exclusively on validation data.
+    \item \textbf{Sealed Blind Lockbox (\texttt{LOCKBOX\_SECTORS} $= \{1\text{--}5, 14, 16, 17, 19\text{--}26\}$):} Constructed and cryptographically sealed (SHA-256 \texttt{9b4b80c1...644e91}) \emph{before} training \texttt{M11-v4}, strictly $>2^\circ$ from all training and validation fields. Cross-matching the 4,584 confirmed TESS EBs of \citet{Prsa2022} ($P \in [0.4, 12]\;\mathrm{d}$, $T \le 15.5$) against Gaia DR4 yields $N = 542$ native $11\times 11$ cutouts across all four cameras (Cam~1: 201, Cam~2: 223, Cam~3: 74, Cam~4: 44): $209$ sub-$21''$ contaminants ($4''\text{--}21''$), $55$ PSF-wing contaminants ($21''\text{--}50''$), $125$ on-target EBs, $76$ real Gaia DR3 non-EB hard variables, and $77$ unbiased field controls (no RUWE or multiplicity filtering, $>60''$ from known EBs).
 \end{itemize}
-Physical parameters $(P, D/P, \delta_1, \delta_2/\delta_1)$ span periods $P \in [0.5, 11.5]\;\mathrm{d}$ with eccentric secondary timing offsets. An out-of-eclipse fidelity audit using a Random Forest discriminator between real and injected out-of-eclipse cadences yields $\mathrm{ROC\text{-}AUC} = 0.569$, confirming realistic noise injection.
-
-To evaluate astrophysical false-positive rejection without circularity, we construct a dedicated 234-cube non-EB variability stress test from the 117 blind test hosts, injecting synthetic spot-modulated rotators (multi-harmonic quasi-periodic modulation) and pulsators ($\delta$\,Sct / $\gamma$\,Dor / RR\,Lyr-like multi-frequency modes) onto both target stars and $\le 21''$ neighbors. Crucially, the Gaia DR4 \texttt{non\_single\_star} flag is excluded from all node features by design so that the model relies strictly on spatiotemporal pixel evidence and clean astrometric/photometric priors.
 
 % ==============================================================================
 \section{Methodology} \label{sec:method}
 % ==============================================================================
 
-\subsection{Multimodal Star-Level Attribution Architecture}
-\texttt{SpatioTemporalGaiaAttr} processes a $7\times 7$ pixel cube and up to $K = 32$ Gaia DR4 catalog stars through four coupled stages:
-\begin{enumerate}
-    \item \textbf{Per-Pixel Temporal Encoder (TCN):} After border-pixel background subtraction, each pixel in the central $5\times 5$ region is high-frequency normalized and encoded by a shared 3-block multi-scale dilated Temporal Convolutional Network ($d = 1, 2, 4$), yielding a 2D temporal feature grid $F_{\mathrm{temp}} \in \mathbb{R}^{C \times 5 \times 5}$.
-    \item \textbf{Spatial Difference Encoder (2D CNN):} Seven $7\times 7$ summary maps (median flux, quiet-minus-dip difference, dip SNR, downward asymmetry, temporal MAD, pixel-flux/aperture correlation, and high-frequency scatter) are encoded by a 2D CNN into $F_{\mathrm{spat}} \in \mathbb{R}^{C \times 7 \times 7}$.
-    \item \textbf{Differentiable Sub-Pixel Projection (\texttt{grid\_sample}):} Continuous Gaia DR4 sub-pixel positions $(x_k, y_k)$ sample both $F_{\mathrm{temp}}$ and $F_{\mathrm{spat}}$ via bilinear interpolation \citep{Jaderberg2015}, aligning pixel-domain dip signatures directly onto candidate stars.
-    \item \textbf{Edge-Conditioned Astrometric GNN and 33-Class Head:} Each Gaia node carries 17 clean features (sub-pixel coordinates, offsets, separation, $G$, $T$, $\Delta T$, flux ratio, $G_{\mathrm{BP}}-G_{\mathrm{RP}}$, parallax, RUWE, missingness indicators, and target indicator). Two edge-conditioned graph attention layers propagate relative pixel displacements $(\Delta x_{ij}, \Delta y_{ij})$ and flux-contrast messages across local stars. A shared per-node head scores all $K=32$ stellar nodes alongside a global null-class logit ($k=32$), yielding $p_{33} = \mathrm{softmax}(z_0, \dots, z_{32})$. Three-class vetting probabilities follow by exact marginalization:
-    \begin{equation}
-        P(\mathrm{C0}) = p_{32}, \quad P(\mathrm{C1}) = p_0, \quad P(\mathrm{C2}) = \sum_{k=1}^{31} p_k.
-    \end{equation}
-\end{enumerate}
+\subsection{Architecture, Preprocessing, and Training Protocol}
+For each $P\times P$ pixel cube ($P \in \{7, 11\}$), we subtract the per-cadence border-pixel median, apply fast two-pass 24.5\,hr running-mean detrending (clipping cadences below $-2.5\,\mathrm{MAD}$ in pass~1 to prevent eclipse self-subtraction), and normalize the central $(P-2)\times(P-2)$ pixels by their robust MAD to form per-pixel time series ($T_{\mathrm{fixed}} = 1{,}024$). Seven $P\times P$ spatial summary maps (log median flux, quiet-minus-bottom-2\% difference, difference SNR, downward asymmetry, relative MAD, pixel-aperture correlation, and 1st-percentile dip depth) provide global 2D context.
 
-The training objective combines 33-class cross-entropy with marginalized 3-class negative log-likelihood ($\lambda_{3\mathrm{cls}} = 0.40$):
+\texttt{SpatioTemporalGaiaAttr} (\textbf{460,466 trainable parameters} for both $7\times 7$ and $11\times 11$, as the TCN is weight-shared across pixels) consists of: (1) a 3-block multi-scale dilated TCN ($d = 1, 2, 4$; channels $24 \to 48 \to 64$) with mean/max/min temporal pooling yielding $F_{\mathrm{temp}} \in \mathbb{R}^{64 \times (P-2) \times (P-2)}$; (2) a 3-layer 2D CNN yielding $F_{\mathrm{spat}} \in \mathbb{R}^{64 \times P \times P}$; (3) differentiable bilinear sub-pixel projection (\texttt{grid\_sample}; \citealt{Jaderberg2015}) sampling $F_{\mathrm{temp}}$ and $F_{\mathrm{spat}}$ at each Gaia DR4 star's continuous WCS position $(x_k, y_k)$; and (4) two 4-head edge-conditioned graph attention layers ($d_{\mathrm{model}} = 128$, dropout $0.10$) over up to $K = 32$ nearest Gaia DR4 stars carrying 17 clean astrometric/photometric features (excluding \texttt{non\_single\_star}) and 4 edge features $(\Delta x_{ij}, \Delta y_{ij}, r_{ij}, \Delta T_{ij})$.
+
+When more than 32 Gaia stars fall inside the cutout (occurring in 174/542 cutouts at $7\times 7$ and 272/542 at $11\times 11$), nodes are truncated by angular separation from the target, retaining 209/209 (100.0\%) of sub-$21''$ lockbox contaminants at $7\times 7$ (209/209 at $11\times 11$) and 53/55 of $21''\text{--}50''$ wing contaminants at $7\times 7$ (53/55 at $11\times 11$). A shared stellar head and a pooled null head output 33 logits $z_{0..32}$, with 3-class vetting probabilities obtained by exact marginalization:
 \begin{equation}
-    \mathcal{L} = \mathcal{L}_{\mathrm{CE}}(z_{33}, k_{\mathrm{true}}) + 0.40\,\mathcal{L}_{\mathrm{NLL}}(P_3, y_3) - 0.15\,\mathbb{I}[y_3 > 0]\log q_\phi(\boldsymbol{\theta} \mid \mathbf{h}),
+    P(\mathrm{C0}) = p_{32}, \quad P(\mathrm{C1}) = p_0, \quad P(\mathrm{C2}) = \sum_{k=1}^{31} p_k.
 \end{equation}
-where $q_\phi(\boldsymbol{\theta} \mid \mathbf{h})$ is an optional auxiliary Conditional RealNVP flow \citep{Dinh2017} over four normalized EB parameters $(\log P, D/P, \delta_1, \delta_2/\delta_1)$. As shown in Section~\ref{sec:ablation}, this auxiliary flow is statistically neutral for both classification and star attribution, so we treat it strictly as an optional diagnostic branch rather than a core driver of performance.
+We train with \texttt{AdamW} (learning rate $1.5\times 10^{-3}$, weight decay $10^{-4}$, cosine annealing, gradient clipping $2.0$; batch size $64$ for $7\times 7$ and $48$ for $11\times 11$) using:
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{\mathrm{CE}}(z_{33}, k_{\mathrm{true}}) + \lambda_{3\mathrm{cls}}\,\mathcal{L}_{\mathrm{NLL}}(P_3, y_3), \quad \lambda_{3\mathrm{cls}} = 0.40.
+\end{equation}
+Here $\lambda_{3\mathrm{cls}} = 0.40$ was fixed from Sector~41 validation sweeps to balance fine-grained 33-way node gradients against marginalized 3-class calibration; the auxiliary RealNVP term from earlier prototypes is omitted ($\lambda_{\mathrm{flow}} = 0$) and documented in Appendix~\ref{app:flow}. Production ensembles (\texttt{M11-v4-7x7}, \texttt{M11-v4-11x11}; 5 seeds each, 25 epochs $\times$ 3,600 on-the-fly cubes per seed, random $90^\circ$ rotations) sample backgrounds uniformly across all four cameras, randomize PSF angle ($\theta \in [0,\pi)$), widths ($\pm 18\%$), and WCS jitter ($\sigma = 0.06\;\mathrm{px}$), inject full-cutout wing neighbors ($30\%\text{--}40\%$ of C2), include two-variable blends ($20\%$), and draw $25\%\text{--}28\%$ of Class~0 directly from the 116 real non-EB hard negatives plus 2D scattered-light ramps.
 
-On-the-fly training generates 80,000 unique simulated cubes per seed (25 epochs $\times$ 3,200 samples; $\approx 5.2\;\mathrm{min}$ on one NVIDIA T4 GPU) with random $180^\circ$ cutout/coordinate flips, temporal cropping, and 50\% synthetic non-EB variability injected into Class~0. All models are trained across three independent random seeds (42, 123, 777), avoiding \texttt{DataLoader} worker-state freezing so every epoch draws fresh physical realizations.
+\subsection{Validation-Only Calibration and Real-Sky Baselines}
+To prevent lockbox peeking, we fit scalar temperature scaling ($T_{\mathrm{sc}}$), regularized vector calibration ($T_{\mathrm{vec}}, b_{\mathrm{C1}}, b_{\mathrm{C2}}$; \citealt{Guo2017}), and split conformal prediction quantiles (LAC score $1 - P(y)$ at $\alpha = 0.10$; \citealt{Angelopoulos2023}) solely on validation data: real Vela+Norma ($N=126$) for \texttt{M11-v4-7x7} ($T_{\mathrm{sc}} = 0.671$; $T_{\mathrm{vec}} = 1.152, b_{\mathrm{C1}} = -0.731, b_{\mathrm{C2}} = -2.872$, reducing validation ECE from $0.196$ to $0.035$) and out-of-fold Sector~13 ($N=244$) for \texttt{M11-v4-11x11} ($T_{\mathrm{vec}} = 1.335, b_{\mathrm{C1}} = -0.460, b_{\mathrm{C2}} = -0.387$).
 
-\subsection{Four-Sector Domain-Randomized Variant (\texttt{M11-MultiSec})}
-To test directly whether cross-sector instability can be mitigated by multi-sector exposure, we train a three-seed variant (\texttt{M11-MultiSec}) using the exact same architecture and hyperparameter budget, augmenting the 300 Sector~41 training hosts with 192 quiet real hosts from three independent 30-minute TESS sectors spanning distinct cameras and roll angles---Sector~6 (Monoceros, Camera~1, CCD~3; $n=84$), Sector~11 (Centaurus, Camera~2, CCD~4; $n=97$), and Sector~15 (Draco, Camera~3, CCD~1; $n=11$)---strictly disjoint from all test and external validation sectors. During training, \texttt{M11-MultiSec} samples 50\% Sector~41 and 50\% extra-sector backgrounds, randomizes PSF orientation ($\theta \in [0, \pi)$), core/wing widths ($\pm 15\%$), and WCS offsets ($\sigma = 0.06\;\mathrm{px}$), and enriches Class~0 with 45\% synthetic rotators/pulsators and 20\% 2D scattered-light ramps and momentum-dump steps.
-
-\subsection{Baselines and Statistical Testing Protocol}
-We compare against five baselines evaluated on the identical 351-cube blind test set and 234-cube non-EB stress test:
-\begin{itemize}
-    \item \textbf{\texttt{1D-BLS (26f)}:} 26 1D BLS (3,000 frequencies), Lomb--Scargle, odd--even, and shape features classified by tuned XGBoost.
-    \item \textbf{\texttt{Spatial-XGB (40f)}:} The 26 1D features plus 14 blind spatial centroid-shift, difference-image offset, and Gaia crowding features.
-    \item \textbf{\texttt{Phys-PSF (Blind)}:} Weighted least-squares (WLS) fit of the calibrated Sector~41 PSF to difference images formed from the lowest 2\% raw cadences.
-    \item \textbf{\texttt{Phys-PSF (BLS)}:} A strong SPOC Data-Validation-style physical rival applying two-pass robust 24.5\,hr median detrending, 3,000-frequency BLS ephemeris recovery, local out-of-transit difference imaging ($0.75D\text{--}3.0D$), and physically bounded WLS PSF fitting over all Gaia DR4 stars.
-    \item \textbf{\texttt{Phys-PSF (Oracle)}:} Upper performance ceiling fitting the calibrated PSF using the ground-truth eclipse cadences.
-\end{itemize}
-All pairwise statistical contrasts use 5,000-replica host-clustered bootstrap resampling over the 117 test clusters. Primary contrasts in the $2\times 2$ ablation and against \texttt{Spatial-XGB} are adjusted globally via Holm--Bonferroni across all 47 pre-specified tests ($p_{\mathrm{Holm}}$); exploratory comparisons against the post-hoc \texttt{Phys-PSF (BLS)} baseline report unadjusted two-sided bootstrap $p$-values ($p_{\mathrm{raw}}$) explicitly.
+On the 542-star lockbox we compare against: (i) \textbf{\texttt{Nearest Neighbor}} and \textbf{\texttt{Brightest Neighbor}} (within $25''$ and full $11\times 11$); (ii) \textbf{\texttt{Phys-PSF (BLS)}}, performing two-pass 24.5\,hr detrending, 3,000-frequency BLS, local out-of-transit difference imaging, and bounded WLS PSF fitting with detection thresholds tuned exclusively on Vela+Norma ($\mathrm{SDE} \ge 8.0$, $\Delta\chi^2_{\mathrm{nb}-\mathrm{tgt}} > 4.0$); and (iii) \textbf{\texttt{TESS-Localize}} \citep{HigginsBell2023}, fitting multi-harmonic ($f, 2f, 3f$) per-pixel amplitudes, 2D PRF position with covariance $(J^\top J)^{-1}$, and Gaia DR4 Mahalanobis likelihood in both \textbf{Blind} mode (using the BLS frequency) and \textbf{CatP*} mode (given the ground-truth \citealt{Prsa2022} orbital period as an upper reference).
 
 % ==============================================================================
 \section{Results} \label{sec:results}
 % ==============================================================================
 
-\subsection{Sector 41 Blind Benchmark and Strong Physical Baseline} \label{sec:results_bench}
+\subsection{Sector 41 Benchmark, 10-Seed Stability, and 4-Fold Spatial CV} \label{sec:s41}
 
 \begin{table*}[t]
 \centering
-\caption{Sector 41 Blind Spatial Test Benchmark ($N_{\mathrm{test}}=351$, 117 Host Clusters) and Non-EB Variability Stress Test ($N=234$).}
-\label{tab:main_bench}
+\caption{Sector 41 Blind Spatial Test Benchmark ($N_{\mathrm{test}}=351$, 117 Clusters), 10-Seed \texttt{M11-v4} Performance, and 4-Fold Spatial Cross-Validation.}
+\label{tab:s41}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
@@ -121,156 +110,202 @@ Model & Macro-F1 & \stk{Vet.}{PR-AUC} & \stk{Sub-px}{ROC} & \stk{$\mathrm{FP}_{\
 \texttt{Phys-PSF} (Blind, Bottom-2\%) & 0.5227 & 0.7404 & 0.8554 & 23.93\% & 52.14\% & 42.7\% & 19.7\% \\
 \texttt{Phys-PSF} (BLS, SPOC-DV) & 0.6685 & 0.9467 & 0.9583 & 6.84\% & 40.17\% & 55.6\% & 47.0\% \\
 \midrule
-\texttt{M11-S41} (3-seed mean $\pm$ SD) & $0.7058 \pm 0.0045$ & $0.9519 \pm 0.0013$ & $0.9608 \pm 0.0063$ & $2.28\% \pm 1.31\%$ & $49.57\% \pm 1.48\%$ & $59.3\% \pm 1.0\%$ & $84.6\% \pm 1.5\%$ \\
-\texttt{M11-S41} (3-seed ensemble) & \textbf{0.7146} & \textbf{0.9586} & \textbf{0.9662} & \textbf{1.71\%} & \textbf{52.14\%} & \textbf{62.4\%} & \textbf{85.5\%} \\
-\texttt{M11-MultiSec} (3-seed ens.) & 0.6986 & 0.9467 & 0.9521 & \textbf{1.71\%} & \textbf{52.14\%} & 60.7\% & 84.2\% \\
+\texttt{M11-S41} v3 (3-seed ensemble) & 0.7146 & 0.9586 & 0.9662 & \textbf{1.71\%} & 52.14\% & 62.4\% & 85.5\% \\
+\texttt{M11-MultiSec} v3 (3-seed ens.) & 0.6986 & 0.9467 & 0.9521 & \textbf{1.71\%} & 52.14\% & 60.7\% & 84.2\% \\
+\texttt{M11-v4-S41} (10-seed mean $\pm$ SD) & $0.7530 \pm 0.0173$ & $0.9816 \pm 0.0041$ & $0.9831 \pm 0.0051$ & $6.24\% \pm 1.28\%$ & $55.30\% \pm 10.22\%$ & $70.6\% \pm 2.0\%$ & $87.1\% \pm 6.9\%$ \\
+\texttt{M11-v4-S41} (10-seed ensemble) & \textbf{0.7741} & \textbf{0.9835} & \textbf{0.9858} & 5.98\% & \textbf{57.26\%} & \textbf{73.5\%} & \textbf{90.6\%} \\
+\texttt{M11-v4-7x7} (5-seed multi-cam) & 0.7458 & 0.9787 & 0.9794 & 10.26\% & 52.14\% & 62.4\% & 87.2\% \\
 \midrule
+\texttt{M11-v4} 4-Fold Spatial CV (S41) & $0.7372 \pm 0.0122$ & $0.9944 \pm 0.0041$ & --- & $4.43\% \pm 2.59\%$ & --- & $68.8\% \pm 2.6\%$ & --- \\
 \texttt{Phys-PSF} (Oracle Ceiling) & 0.7986 & 0.9794 & 0.9903 & 2.56\% & 62.39\% & 78.6\% & --- \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{3pt}
 \begin{minipage}{\textwidth}
-\scriptsize \textbf{Note.} All models are evaluated on identical spatially disjoint Sector~41 test cubes. \texttt{Non-EB Rej.} measures Class~0 rejection across 234 synthetic rotators and pulsators injected onto blind test hosts (seed 2026). Excluding the 6/117 test hosts within $147''$ of a training host leaves 111 strictly non-overlapping hosts where the \texttt{M11-S41} ensemble achieves Macro-F1 $= 0.7169$, PR-AUC $= 0.9607$, and $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = 0.90\%$.
+\scriptsize \textbf{Note.} All test rows use the identical 351-cube Sector~41 blind quadrant (117 hosts) and 234-cube synthetic non-EB stress test. Excluding the 6/117 test hosts within $147''$ of a training host leaves 111 strictly non-overlapping hosts (\texttt{M11-S41} v3 ensemble: Macro-F1 $= 0.7169$, $\mathrm{FP} = 0.90\%$). The 4-fold spatial CV rotates all four Cygnus quadrants (166, 134, 111, and 117 hosts).
 \end{minipage}
 \end{table*}
 
-Table~\ref{tab:main_bench} and Figure~\ref{fig:fig1}(A) summarize the Sector~41 blind test results. Adding robust two-pass detrending and 3,000-frequency BLS ephemerides (\texttt{Phys-PSF BLS}) dramatically strengthens analytical PSF fitting over the raw bottom-2\% baseline, raising Macro-F1 from $0.5227$ to $0.6685$, cutting $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$ from $23.93\%$ to $6.84\%$, and lifting Top-1 C2 localization from $42.7\%$ to $55.6\%$.
-
-Even against this strong physical competitor, the three-seed \texttt{M11-S41} model maintains clear advantages without ever running a periodogram:
-\begin{enumerate}
-    \item \textbf{Against \texttt{Spatial-XGB (40f)}:} \texttt{M11-S41} (3-seed mean) gains $+0.071$ in Macro-F1 ($p_{\mathrm{Holm}} < 2\times 10^{-4}$) and reduces neighbor-to-target false positives by $-8.0\;\mathrm{pp}$ ($10.26\% \to 2.28\%$, $p_{\mathrm{Holm}} < 2\times 10^{-4}$), while its $+0.039$ PR-AUC advantage does not survive global multiplicity control ($p_{\mathrm{Holm}} = 0.132$).
-    \item \textbf{Against \texttt{Phys-PSF (BLS)}:} \texttt{M11-S41} (3-seed mean) reduces $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$ by $-4.56\;\mathrm{pp}$ ($95\%$ CI $[-9.40, -0.28]\;\mathrm{pp}$, $p_{\mathrm{raw}} = 0.040$), increases neighbor recall by $+9.40\;\mathrm{pp}$ ($p_{\mathrm{raw}} = 0.052$) and Macro-F1 by $+0.0372$ ($p_{\mathrm{raw}} = 0.050$), while matching sub-pixel ROC-AUC ($\Delta = +0.0025$, $p_{\mathrm{raw}} = 0.851$) and slightly improving overall Top-1 C2 ($+3.7\;\mathrm{pp}$, $p_{\mathrm{raw}} = 0.474$). Crucially, \texttt{M11-S41} nearly doubles non-EB rejection on the 234-cube stress test ($84.6\%$ mean / $85.5\%$ ensemble vs.\ $47.0\%$ for \texttt{Phys-PSF BLS}, $45.7\%$ for \texttt{1D-BLS}, and $42.7\%$ for \texttt{Spatial-XGB}).
-    \item \textbf{Deep sub-pixel regime ($0''\text{--}7''$):} Stratified uniformly on the three-seed \texttt{M11-S41} ensemble (and mean $\pm$ SD), exact-star Top-1 attribution reaches $61.1\%$ ($53.7\% \pm 3.2\%$) at $0''\text{--}7''$ ($n=18$; vs.\ $44.4\%$ for \texttt{Phys-PSF BLS}), $63.6\%$ ($59.6\% \pm 4.6\%$, Top-2 $93.9\%$, FP $0.0\%$) at $7''\text{--}14''$ ($n=33$), and $62.1\%$ ($60.6\% \pm 1.5\%$, Top-2 $89.4\%$, FP $1.5\%$) at $14''\text{--}21''$ ($n=66$).
-\end{enumerate}
+Table~\ref{tab:s41} and Figure~\ref{fig:fig1}(A) summarize controlled Sector~41 performance. While \texttt{M11-S41 (v3)} already achieved a strong advantage over \texttt{Spatial-XGB} ($p_{\mathrm{Holm}} < 2\times 10^{-4}$) and a marginal advantage over \texttt{Phys-PSF (BLS)} ($\Delta\mathrm{FP} = -4.56\;\mathrm{pp}$, $p_{\mathrm{raw}} = 0.040$; $\Delta\mathrm{F1} = +0.037$, $p_{\mathrm{raw}} = 0.050$), removing the auxiliary flow and introducing two-pass detrending, $90^\circ$ rotation augmentation, and quadratic limb-darkening physics in \texttt{M11-v4-S41} lifts 10-seed Macro-F1 to $0.7530 \pm 0.0173$ (ensemble $0.7741$), PR-AUC to $0.9835$, Top-1 neighbor localization to $73.5\%$ (approaching the $78.6\%$ ephemeris-known oracle ceiling), and synthetic non-EB rejection to $90.6\%$. Rotating all four Cygnus quadrants confirms stable spatial generalization (4-fold CV Macro-F1 $= 0.7372 \pm 0.0122$, $\mathrm{FP} = 4.43\% \pm 2.59\%$, Top-1 $= 68.8\%$).
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{fig1_baselines_and_factorial.png}
-    \caption{(A) Sector~41 blind test comparison ($N=351$, 117 host clusters) showing Macro-F1, Neighbor Recall (C2), and Neighbor-to-Target False-Positive Rate ($\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$) across classical, physical, and neural models, including the detrended BLS-guided \texttt{Phys-PSF (BLS)} rival and the ephemeris-known \texttt{Phys-PSF (Oracle)} ceiling. (B) Balanced three-seed $2\times 2$ factorial ablation of differentiable sub-pixel projection (\texttt{grid\_sample}) and GNN message passing, plus the auxiliary-flow ablation (\texttt{M11 No-SBI}).}
+    \caption{(A) Sector~41 blind test benchmark ($N=351$, 117 host clusters) comparing classical, physical, and neural models across Macro-F1, exact-star Top-1 C2 localization, and neighbor-to-target false-positive rate. (B) Complete branch ablations of \texttt{M11-v4} on Sector~41 showing 10-seed full model versus 3-seed ablated variants.}
     \label{fig:fig1}
 \end{figure*}
 
-\subsection{Factorial Architectural Ablation} \label{sec:ablation}
+\subsection{Complete Branch Ablations, Boundary Stress Tests, and $7\times 7$ vs.\ $11\times 11$} \label{sec:ablations}
 
 \begin{table*}[t]
 \centering
-\caption{Balanced Three-Seed $2\times 2$ Factorial and Auxiliary-Flow Ablation on Sector~41 Blind Test ($N=351$, 117 Clusters).}
-\label{tab:ablation}
+\caption{Complete Branch Ablations (3 Seeds Each on Sector~41), Boundary Stress Tests (10-Seed \texttt{M11-v4-S41}), and Leave-One-Sector-Out $7\times 7$ vs.\ $11\times 11$ Comparison (Sector~13, $N=244$).}
+\label{tab:ablations}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{4.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccc}
 \toprule
-Variant / Contrast & Macro-F1 & \stk{Vet.}{PR-AUC} & \stk{Sub-px}{ROC} & \stk{$\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$}{($\downarrow$)} & \stk{Top-1}{C2} & \stk{Non-EB}{Rej.} \\
+Experiment / Variant & Macro-F1 & Vet.\ PR-AUC & $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$ ($\downarrow$) & Top-1 C2 & Non-EB Rej. \\
 \midrule
-\texttt{M00} ($-\mathrm{Grid}, -\mathrm{GNN}$) & $0.6634 \pm 0.0176$ & $0.9355 \pm 0.0080$ & $0.9352 \pm 0.0079$ & $7.98\% \pm 1.03\%$ & $55.6\% \pm 3.9\%$ & $82.3\% \pm 3.9\%$ \\
-\texttt{M10} ($+\mathrm{Grid}, -\mathrm{GNN}$) & $0.6845 \pm 0.0252$ & $0.9462 \pm 0.0040$ & $0.9557 \pm 0.0087$ & $2.28\% \pm 0.99\%$ & $57.0\% \pm 2.6\%$ & $85.6\% \pm 4.3\%$ \\
-\texttt{M01} ($-\mathrm{Grid}, +\mathrm{GNN}$) & $0.6966 \pm 0.0029$ & $0.9499 \pm 0.0054$ & $0.9511 \pm 0.0040$ & $9.12\% \pm 0.49\%$ & $57.3\% \pm 4.4\%$ & $85.3\% \pm 3.4\%$ \\
-\texttt{M11} ($+\mathrm{Grid}, +\mathrm{GNN}$) & $0.7058 \pm 0.0045$ & $0.9519 \pm 0.0013$ & $0.9608 \pm 0.0063$ & $2.28\% \pm 1.31\%$ & $59.3\% \pm 1.0\%$ & $84.6\% \pm 1.5\%$ \\
-\texttt{M11-NoSBI} ($\lambda_{\mathrm{flow}} = 0$) & $0.7043 \pm 0.0110$ & $0.9508 \pm 0.0067$ & $0.9628 \pm 0.0052$ & $1.99\% \pm 0.99\%$ & $59.8\% \pm 2.6\%$ & $86.9\% \pm 3.3\%$ \\
+\texttt{M11-v4} Full (10-seed mean $\pm$ SD) & $0.7530 \pm 0.0173$ & $0.9816 \pm 0.0041$ & $6.24\% \pm 1.28\%$ & $70.6\% \pm 2.0\%$ & $87.1\% \pm 6.9\%$ \\
+\texttt{Abl\_NoGNN} (node MLP only) & $0.7600 \pm 0.0095$ & $0.9846 \pm 0.0014$ & $6.27\% \pm 0.49\%$ & $71.2\% \pm 1.0\%$ & $87.0\% \pm 3.9\%$ \\
+\texttt{Abl\_NoCNN} (no 2D difference maps) & $0.7459 \pm 0.0041$ & $0.9765 \pm 0.0029$ & $11.40\% \pm 1.71\%$ & $70.1\% \pm 1.5\%$ & $88.5\% \pm 1.5\%$ \\
+\texttt{Abl\_NoGaia} (positions only, no phot./astrom.) & $0.7537 \pm 0.0097$ & $0.9778 \pm 0.0038$ & $9.69\% \pm 1.31\%$ & $65.2\% \pm 1.8\%$ & $88.3\% \pm 3.1\%$ \\
+\texttt{Abl\_NoTCN} (no per-pixel temporal branch) & $0.6869 \pm 0.0153$ & $0.9609 \pm 0.0048$ & $6.55\% \pm 1.31\%$ & $57.3\% \pm 2.6\%$ & $81.3\% \pm 4.8\%$ \\
+\texttt{Abl\_NoGrid} (global pooling, no \texttt{grid\_sample}) & $\mathbf{0.6500 \pm 0.0182}$ & $\mathbf{0.9386 \pm 0.0079}$ & $\mathbf{18.80\% \pm 2.45\%}$ & $\mathbf{43.9\% \pm 3.1\%}$ & $82.3\% \pm 2.7\%$ \\
 \midrule
-Main Effect: \texttt{grid\_sample} & \stk{$+0.0151$}{($p_{\mathrm{H}}=0.45$)} & \stk{$+0.0063$}{($p_{\mathrm{H}}=1.00$)} & \stk{$+0.0151$}{($p_{\mathrm{H}}=0.044$)} & \stk{$\mathbf{-6.27\;\mathrm{pp}}$}{($p_{\mathrm{H}}<2\times 10^{-4}$)} & $+1.7\;\mathrm{pp}$ & $+1.3\;\mathrm{pp}$ \\
-\addlinespace[3pt]
-Main Effect: \texttt{GNN} & \stk{$\mathbf{+0.0272}$}{($p_{\mathrm{H}}=0.030$)} & \stk{$+0.0100$}{($p_{\mathrm{H}}=0.51$)} & \stk{$+0.0105$}{($p_{\mathrm{H}}=0.51$)} & \stk{$+0.57\;\mathrm{pp}$}{($p_{\mathrm{H}}=1.00$)} & $+2.0\;\mathrm{pp}$ & $+1.0\;\mathrm{pp}$ \\
-\addlinespace[3pt]
-Interaction ($\mathrm{Grid}\times\mathrm{GNN}$) & \stk{$-0.0118$}{($p_{\mathrm{H}}=1.00$)} & \stk{$-0.0087$}{($p_{\mathrm{H}}=1.00$)} & \stk{$-0.0108$}{($p_{\mathrm{H}}=1.00$)} & \stk{$-1.14\;\mathrm{pp}$}{($p_{\mathrm{H}}=1.00$)} & $+0.6\;\mathrm{pp}$ & $-4.0\;\mathrm{pp}$ \\
-\addlinespace[3pt]
-Aux.\ Flow (\texttt{M11} vs.\ \texttt{NoSBI}) & \stk{$+0.0014$}{($p_{\mathrm{raw}}=0.83$)} & \stk{$+0.0011$}{($p_{\mathrm{raw}}=0.77$)} & \stk{$-0.0020$}{($p_{\mathrm{raw}}=0.54$)} & \stk{$+0.28\;\mathrm{pp}$}{($p_{\mathrm{raw}}=0.64$)} & $-0.6\;\mathrm{pp}$ & $-2.3\;\mathrm{pp}$ \\
+\multicolumn{6}{l}{\textbf{Boundary Stress Tests (117 Blind S41 Hosts, 10-Seed Ensemble):}} \\
+\quad Two Variables (Target Rotator + Neighbor EB) & \multicolumn{5}{l}{Recall C2 $= 9.4\%$, $\mathrm{FP}\to\mathrm{C1} = 2.56\%$, Exact-Star Top-1 (among stars) $= 59.0\%$} \\
+\quad Contaminant Missing from Gaia Catalog & \multicolumn{5}{l}{Predicted C0 $= 65.0\%$, $\mathrm{FP}\to\mathrm{C1} = \mathbf{15.38\%}$, Predicted nearest C2 $= 19.7\%$} \\
+\quad Contaminant Outside $7\times 7$ Cutout ($3.8\;\mathrm{px}$) & \multicolumn{5}{l}{Predicted C0 $= 90.6\%$, $\mathrm{FP}\to\mathrm{C1} = \mathbf{0.00\%}$, Predicted edge C2 $= 9.4\%$} \\
+\midrule
+\multicolumn{6}{l}{\textbf{Leave-One-Sector-Out Sector~13 ($N=244$, 3-Seed Multi-Camera Ensemble):}} \\
+\quad Patch $7\times 7$ & 0.7330 & \stk{Sub-21$''$ Rec / Top-1}{71.1\% / 66.7\%} & Sub-21$''$ FP: 0.00\% & \stk{Wing ($21''\text{--}55''$)}{Rec 72.4\% / T1 24.1\%} & \stk{Real Hard Neg}{Rej: 56.0\%} \\
+\quad Patch $11\times 11$ & \textbf{0.7382} & \stk{Sub-21$''$ Rec / Top-1}{57.8\% / 64.4\%} & Sub-21$''$ FP: 0.00\% & \stk{Wing ($21''\text{--}55''$)}{Rec 56.9\% / T1 22.4\%} & \stk{Real Hard Neg}{\textbf{Rej: 68.0\%}} \\
 \bottomrule
 \end{tabular}%
 }
-\vspace{3pt}
-\begin{minipage}{\textwidth}
-\scriptsize \textbf{Note.} Main effects and interaction computed from 5,000-replica host-clustered bootstrap across 117 clusters; $p_{\mathrm{H}}$ denotes global Holm--Bonferroni adjusted $p$-values over 47 pre-specified tests.
-\end{minipage}
 \end{table*}
 
-Table~\ref{tab:ablation} and Figure~\ref{fig:fig1}(B) isolate the mechanistic role of each component. Differentiable sub-pixel projection (\texttt{grid\_sample}) accounts for the sharp drop in neighbor-to-target false positives ($\Delta\mathrm{FP} = -6.27\;\mathrm{pp}$, $p_{\mathrm{Holm}} < 2\times 10^{-4}$) and improves sub-pixel ROC-AUC ($+0.0151$, $p_{\mathrm{Holm}} = 0.044$). Edge-conditioned GNN message passing delivers the statistically significant Macro-F1 gain ($+0.0272$, $p_{\mathrm{Holm}} = 0.030$) and compresses cross-seed standard deviation fivefold (from $\pm 0.0252$ in \texttt{M10} to $\pm 0.0045$ in \texttt{M11}). Neither the formal $\mathrm{Grid}\times\mathrm{GNN}$ interaction ($p_{\mathrm{Holm}} = 1.00$) nor the auxiliary RealNVP loss (\texttt{M11} vs.\ \texttt{M11-NoSBI}, all $p_{\mathrm{raw}} \ge 0.21$) produces statistically significant gains; the primary contribution is therefore the spatial \texttt{grid\_sample}+GNN attribution mechanism.
+Table~\ref{tab:ablations} and Figure~\ref{fig:fig1}(B) reveal four concrete architectural findings:
+\begin{enumerate}
+    \item \textbf{Dominant drivers:} Removing differentiable \texttt{grid\_sample} causes the largest collapse ($-0.103$ Macro-F1, $-26.7\;\mathrm{pp}$ Top-1, FP tripling to $18.8\%$), followed by removing the per-pixel TCN ($-0.066$ F1, $-13.3\;\mathrm{pp}$ Top-1). Removing 2D difference maps or Gaia photometric/astrometric features preserves Macro-F1 but degrades false-positive control ($\mathrm{FP} = 11.4\%$ and $9.7\%$) and Top-1 ($65.2\%$ without Gaia).
+    \item \textbf{GNN neutrality under clean detrending:} Unlike in the single-pass v3 pipeline, replacing the two GNN layers with a per-node MLP (\texttt{Abl\_NoGNN}) is statistically indistinguishable from the full model ($0.7600 \pm 0.0095$ vs.\ $0.7530 \pm 0.0173$, Top-1 $71.2\%$ vs.\ $70.6\%$), indicating that once two-pass detrending cleans pixel time series, local \texttt{grid\_sample} alignment carries nearly all spatial attribution signal.
+    \item \textbf{Boundary failure modes:} Out-of-cutout contaminants never leak into false on-target alerts ($\mathrm{FP}\to\mathrm{C1} = 0.00\%$), and two-variable blends suppress false C1 alerts ($2.56\%$) while ranking the true EB Top-1 in $59.0\%$ of cases despite lower C2 recall ($9.4\%$). However, if a contaminating EB is completely absent from Gaia DR4, $15.38\%$ of blends leak into false C1 predictions.
+    \item \textbf{$7\times 7$ vs.\ $11\times 11$ trade-off:} On held-out Sector~13, $11\times 11$ cutouts improve real hard-negative rejection by $+12.0\;\mathrm{pp}$ ($68.0\%$ vs.\ $56.0\%$) with higher Macro-F1 ($0.7382$ vs.\ $0.7330$), whereas $7\times 7$ retains higher sub-$21''$ recall ($71.1\%$ vs.\ $57.8\%$).
+\end{enumerate}
 
-\subsection{Zero-Shot Real-Sky Validation Across Four Galactic Fields} \label{sec:realsky}
+\subsection{Cross-Sector Stability (S41 $\to$ S54) and Real Cygnus Wing Attribution} \label{sec:s54}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.92\textwidth]{fig2_real_cygnus_node12.png}
-    \caption{Real-sky star-level localization in Cygnus (Sector~41). A bright target star (\texttt{Gaia DR4 2125844468894793472}) contaminated by the PSF wing of a cataloged eclipsing binary $48.39''$ ($2.30\;\mathrm{px}$) away (\texttt{Gaia DR4 2125844438833660288}) is classified as Class~2 and pinpointed directly to its exact Gaia DR4 graph node (Node~12, $p_{12} = 0.687$). Both \texttt{M11-S41} ($P(\mathrm{C2}) = 0.982$) and \texttt{M11-MultiSec} ($P(\mathrm{C2}) = 0.702$) recover the same exact Node~12 independently in Sector~54.}
+    \caption{Real-sky star-level localization in Cygnus (Sector~41). Target \texttt{Gaia DR4 2125844468894793472} is contaminated by the PSF wing of cataloged EB \texttt{Gaia DR4 2125844438833660288} located $48.39''$ ($2.30\;\mathrm{px}$) away. For \texttt{M11-S41} (trained only up to $21''$), pinpointing exact Node~12 ($p_{12} = 0.687$ in S41, $P(\mathrm{C2}) = 0.982$ in S54) represents out-of-distribution wing generalization; \texttt{M11-v4} explicitly trains across $21''\text{--}65''$ and validates wing localization on $n = 55$ blind lockbox contaminants.}
     \label{fig:fig2}
 \end{figure*}
 
-Before turning to unseen Galactic regions, Figure~\ref{fig:fig2} illustrates exact-star real-sky attribution in Cygnus: for target \texttt{Gaia DR4 2125844468894793472}, \texttt{M11-S41} assigns $P(\mathrm{C2}) = 0.717$ and places peak node probability directly on Node~12 ($p_{12} = 0.687$), matching the cataloged eclipsing binary \texttt{Gaia DR4 2125844438833660288} located $48.39''$ ($2.30\;\mathrm{px}$) away in the PSF wing.
+On our unified Sector~41$\to$54 Cygnus validation suite ($\Delta\mathrm{roll} = -12.3^\circ$), single-sector \texttt{M11-S41} degrades on matched synthetic Sector~54 injections ($N = 297$, 99 blind hosts: Macro-F1 $0.715 \to 0.661$, FP $1.71\% \to 3.03\%$) and exhibits weak real-sky agreement ($54.8\%$, Cohen's $\kappa = 0.126$, $N = 305$, with Sector~54 C2 rate inflating from $14.8\%$ to $44.6\%$). Four-sector training with randomized PSFs and scattered-light ramps (\texttt{M11-MultiSec}) eliminates the synthetic drop (Macro-F1 $= 0.723$, FP $= 2.02\%$) and more than doubles real-sky cross-sector stability (agreement $68.9\%$, $\kappa = 0.273$, $\rho_{\mathrm{C1}} = 0.715$, $\rho_{\mathrm{C2}} = 0.555$). Both models independently recover the $48.39''$ Cygnus wing contaminant at its exact Gaia Node~12 (Figure~\ref{fig:fig2}) in both sectors---an out-of-distribution success for v3 (trained within $21''$) that motivated expanding \texttt{M11-v4} to full-cutout wing injections. On the separate Vela+Norma validation set ($N=126$, only $n=8$ C2 stars), small-sample fluctuations caused \texttt{M11-MultiSec} Top-1 to dip from $7/8$ ($87.5\%$, CI $[52.9\%, 97.8\%]$) to $4/8$ ($50.0\%$, CI $[21.5\%, 78.5\%]$) while lowering control FP from $3/90$ ($3.3\%$, CI $[1.1\%, 9.3\%]$) to $1/90$ ($1.1\%$, CI $[0.2\%, 6.0\%]$) at the cost of one missed EB ($10/16 \to 9/16$); such wide intervals underscore why conclusive real-sky comparison requires the 542-star blind lockbox below.
 
-To evaluate real-sky generalization beyond Cygnus without fine-tuning or PSF recalibration, we assemble a catalog-based validation cohort of $N = 364$ real stars across four independent Galactic fields and unseen TESS sectors: Puppis ($N=142$), Perseus ($N=96$), Vela ($N=63$, Sector~8), and Norma ($N=63$, Sector~12). Each cohort contains four disjoint ground-truth roles anchored to Gaia DR3 variability catalogs \citep{Mowlavi2023}: cataloged on-target EBs ($n=65$, ranking $>0.55$, $P \le 12\;\mathrm{d}$), real neighbor-contaminated stars having a cataloged Gaia DR3 EB within $4''\text{--}21''$ ($n=26$), cataloged real non-EB rotators and pulsators ($n=88$), and unbiased field controls without RUWE or multiplicity filtering ($n=185$). Because class proportions are stratified by design and ground truth inherits Gaia DR3 catalog completeness, we interpret these results as catalog-based independent validation rather than an unbiased sky-population prevalence estimate, and report three distinct operational levels (Table~\ref{tab:realsky} and Figure~\ref{fig:fig3}):
+\subsection{Blind 542-Star Real-Sky Lockbox Duel Against Physical Baselines} \label{sec:lockbox}
 
 \begin{table*}[t]
 \centering
-\caption{Zero-Shot Real-Sky Validation Across Four Independent Galactic Fields ($N = 364$) and Multi-Sector Comparison on Vela + Norma ($N = 126$).}
-\label{tab:realsky}
+\caption{Strictly Blind Real-Sky Lockbox Benchmark ($N = 542$, 16 Unseen TESS Sectors, All 4 Cameras): Neural Models vs.\ Physical and Catalog Baselines.}
+\label{tab:lockbox}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-Cohort / Model & \stk{L1: ROC /}{$\mathrm{ECE}_{\mathrm{C1}}$} & \stk{L1: Recall}{C1} & \stk{L1: Ctrl}{$\mathrm{FP}\to\mathrm{C1}$} & \stk{L2: Drift}{$\mathrm{C0}\to\mathrm{C2}$} & \stk{L2: Abst.\ Prec.}{$P(\mathrm{C2})\ge 0.85$} & \stk{L3: Top-1}{All C2} & \stk{L3: Top-1}{Flagged C2} \\
+Method & \stk{C1}{ROC-AUC} & \stk{C1}{Recall} & \stk{$\mathrm{FP}\to\mathrm{C1}$}{Ctrl / Var / S21} & \stk{Sub-21$''$}{Rec.\ C2} & \stk{C0$\to$C2}{Drift ($\downarrow$)} & \stk{Sub-21$''$ Top-1 (nb)}{$n=209$ [95\% CI]} & \stk{Detached / Contact}{Top-1 ($n=114$ / $150$)} \\
 \midrule
-4 Fields ($N=364$), \texttt{M11-S41} & 0.920 / 0.041 & \stk{72.3\%}{(47/65)} & \stk{5.4\%}{(10/185)} & \stk{32.6\%}{(89/273)} & \stk{45.5\% (5/11)}{2.2\% drift} & \stk{50.0\%}{(13/26)} & \stk{69.2\%}{(9/13)} \\
+\texttt{Nearest Neighbor} & --- & --- & --- & --- & --- & 54.5\% [47.8, 61.2] & 43.9\% / 48.7\% \\
+\texttt{Brightest Nb} ($\le 25''$)$^\dagger$ & --- & --- & --- & --- & --- & 96.7\% [93.2, 98.4] & --- \\
+\texttt{Phys-PSF (BLS)} & \textbf{0.858} & 74.4\% & \textbf{0.0\% / 0.0\% / 19.6\%} & 52.6\% & \textbf{0.7\%} & 70.8\% [64.3, 76.6] & 54.4\% / \textbf{81.3\%} \\
+\texttt{TESS-Localize} (Blind) & 0.811 & 64.8\% & 0.0\% / 1.3\% / \textbf{16.7\%} & 51.7\% & 1.3\% & 69.4\% [62.8, 75.2] & 56.1\% / 78.0\% \\
+\texttt{TESS-Localize} (CatP*)$^\ddagger$ & --- & 76.0\% & 0.0\% / 1.3\% / 23.9\% & 71.8\% & 1.3\% & 70.3\% [63.8, 76.1] & 57.0\% / 78.7\% \\
 \midrule
-Vela+Norma ($N=126$), \texttt{M11-S41} & 0.921 / 0.027 & \stk{62.5\%}{(10/16)} & \stk{3.3\%}{(3/90)} & \stk{43.1\%}{(44/102)} & \stk{66.7\% (2/3)}{1.0\% drift} & \stk{87.5\%}{(7/8)} & \stk{80.0\%}{(4/5)} \\
-\addlinespace[3pt]
-Vela+Norma ($N=126$), \texttt{M11-MultiSec} & 0.921 / 0.031 & \stk{56.2\%}{(9/16)} & \stk{\textbf{1.1\%}}{\textbf{(1/90)}} & \stk{\textbf{40.2\%}}{\textbf{(41/102)}} & \stk{\textbf{100.0\% (3/3)}}{\textbf{0.0\% drift}} & \stk{50.0\%}{(4/8)} & \stk{60.0\%}{(3/5)} \\
+\texttt{M11-S41} v3 (1-sec) & 0.826 & 63.2\% & 5.2\% / 3.9\% / 28.2\% & 36.8\% & 44.4\% & 67.5\% [60.8, 73.5] & --- \\
+\texttt{M11-MultiSec} v3 (4-sec) & 0.838 & 64.0\% & 2.6\% / 5.3\% / 25.4\% & 40.2\% & 35.3\% & 70.8\% [64.3, 76.6] & --- \\
+\texttt{M11-v4-7x7} (Raw) & 0.847 & 71.2\% & 1.3\% / 2.6\% / 23.0\% & \textbf{54.1\%} & 20.3\% & 71.3\% [64.8, 77.0] & --- \\
+\texttt{M11-v4-7x7} (TempSc) & 0.843 & 72.8\% & 1.3\% / 2.6\% / 24.4\% & 49.8\% & 7.2\% & 69.9\% [63.3, 75.7] & 71.1\% / 64.0\% \\
+\texttt{M11-v4-7x7} (TempVec) & 0.804 & 71.2\% & 2.6\% / 1.3\% / 33.5\% & 30.1\% & \textbf{0.7\%} & 69.9\% [63.3, 75.7] & 71.1\% / 64.0\% \\
+\texttt{M11-v4-11x11} (Raw) & 0.856 & \textbf{77.6\%} & 3.9\% / 13.2\% / 29.7\% & 49.3\% & 14.4\% & \textbf{71.8\%} [65.3, 77.4] & --- \\
+\texttt{M11-v4-11x11} (Cal) & 0.853 & \textbf{77.6\%} & 3.9\% / 10.5\% / 28.2\% & 47.4\% & 14.4\% & 70.8\% [64.3, 76.6] & \textbf{74.6\%} / 62.7\% \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{3pt}
 \begin{minipage}{\textwidth}
-\scriptsize \textbf{Note.} Four-field cohort comprises Puppis, Perseus, Vela, and Norma ($n_{\mathrm{C1}}=65$, $n_{\mathrm{C2}}=26$, $n_{\mathrm{ctrl}}=185$, $n_{\mathrm{var}}=88$). Unconditioned Top-2 across all 26 real C2 systems reaches $69.2\%$ ($18/26$). At $P(\mathrm{C2}) \ge 0.95$ across all four fields, \texttt{M11-S41} reaches $71.4\%$ observed C2 precision ($5/7$), $0.7\%$ drift ($2/273$), and $100\%$ exact-star Top-1 ($5/5$).
+\scriptsize \textbf{Note.} Lockbox counts: $n_{\mathrm{C1}}=125$, $n_{\mathrm{Sub21}}=209$, $n_{\mathrm{Wing}}=55$ ($21''\text{--}50''$), $n_{\mathrm{HardVar}}=76$, $n_{\mathrm{Ctrl}}=77$. Top-1 (nb) evaluates exact-star localization over neighbor nodes $1\text{--}31$ without conditioning on a C2 flag (wing Top-1: $65.5\%$ for \texttt{Phys-PSF}/\texttt{TESS-Localize}, $60.0\%$ for \texttt{M11-v4} Raw, $56.4\%$ Cal). $^\dagger$\texttt{Brightest Nb} reflects the brightness selection bias of the \citet{Prsa2022} short-cadence catalog and provides zero C0/C1/C2 vetting discrimination (Section~\ref{sec:limitations}). $^\ddagger$Upper reference supplied with the ground-truth catalog period.
 \end{minipage}
 \end{table*}
+
+Table~\ref{tab:lockbox} and Figure~\ref{fig:fig3} present the single-opening verdict on the sealed 542-star lockbox. Four main conclusions emerge:
+\begin{enumerate}
+    \item \textbf{Overall real-sky parity with physical fitters without periodograms:} Across all $n = 209$ sub-$21''$ contaminants, \texttt{M11-v4-11x11 (Cal)} ($70.8\%$, 95\% CI $[64.3\%, 76.6\%]$; Raw $71.8\%$) and \texttt{M11-v4-7x7 (TempSc)} ($69.9\%$; Raw $71.3\%$) statistically match \texttt{Phys-PSF (BLS)} ($70.8\%$, paired bootstrap $\Delta = 0.00\;\mathrm{pp}$ / $-0.96\;\mathrm{pp}$, $p = 1.00$ / $0.81$), blind \texttt{TESS-Localize} ($69.4\%$, $p = 0.79$ / $0.96$), and even period-known \texttt{TESS-Localize} ($70.3\%$, $p = 0.98$ / $0.93$), while decisively outperforming \texttt{Nearest Neighbor} ($54.5\%$, $+15.3\text{--}16.3\;\mathrm{pp}$, $p \le 4\times 10^{-4}$). On $21''\text{--}50''$ PSF-wing contaminants ($n=55$), \texttt{M11-v4} raises Top-1 from $47.3\%$ (\texttt{v3}) to $60.0\%$ raw ($56.4\%$ calibrated; vs.\ $65.5\%$ for physical fitters).
+    \item \textbf{Physical complementarity by eclipse morphology (Figure~\ref{fig:fig3}(B)):} Stratifying all 264 real contaminants by the \citet{Prsa2022} morphology coefficient $m$ reveals the underlying mechanism. On \textbf{detached, transit-like binaries} ($m < 0.50$, $n = 114$), \texttt{M11-v4-11x11} achieves \textbf{74.6\%} Top-1 (\texttt{v4-7x7}: \textbf{71.1\%}), beating \texttt{Phys-PSF (BLS)} ($54.4\%$) by $\mathbf{+20.2\;\mathrm{pp}}$ ($p < 2\times 10^{-4}$), blind \texttt{TESS-Localize} ($56.1\%$) by $+18.5\;\mathrm{pp}$ ($p < 2\times 10^{-4}$), and period-known \texttt{TESS-Localize} ($57.0\%$) by $+17.6\;\mathrm{pp}$ ($p = 0.0012$). Narrow, low-duty-cycle eclipses lose SNR under 3-harmonic Fourier projection and 1D diluted BLS, whereas our pixel-level TCN and difference maps localize them directly. Conversely, on \textbf{semi-detached and contact binaries} ($m \ge 0.50$, $n = 150$), continuous sinusoidal variability favors analytical fitters (\texttt{Phys-PSF BLS} $81.3\%$, \texttt{TESS-Localize} $78.0\%\text{--}78.7\%$ vs.\ $62.7\%\text{--}64.0\%$ for \texttt{M11-v4}; $p < 2\times 10^{-4}$), because quasi-sinusoidal waveforms lie near our Class~0 rotator/ellipsoidal rejection boundary.
+    \item \textbf{Separation and camera stratification:} \texttt{M11-v4-11x11} leads in the $7''\text{--}14''$ ($79.0\%$ vs.\ $71.6\%\text{--}74.1\%$) and $14''\text{--}21''$ ($67.8\%$ vs.\ $63.2\%\text{--}66.7\%$) annuli and in Cameras~1 ($72.9\%$) and 3 ($75.0\%$), whereas physical fitters lead at tight $4''\text{--}7''$ separations ($75.6\%\text{--}78.0\%$ vs.\ $58.5\%\text{--}61.0\%$) and in Camera~4 ($57.1\%\text{--}64.3\%$ vs.\ $46.4\%$), where only 37 training hosts were available.
+    \item \textbf{Sixfold real-sky drift reduction vs.\ classical FP control:} Compared to \texttt{M11-S41 (v3)}, \texttt{M11-v4-7x7 (TempSc)} cuts $\mathrm{C0}\to\mathrm{C2}$ drift sixfold ($44.4\% \to 7.2\%$; $0.7\%$ with \texttt{TempVec}), lowers control FP$\to$C1 to $1.3\%$ ($1/77$) and real hard-variable FP$\to$C1 to $2.6\%$ ($2/76$), and boosts C1 recall ($63.2\% \to 72.8\%$; $77.6\%$ in \texttt{11x11}). Nevertheless, \texttt{Phys-PSF (BLS)} and \texttt{TESS-Localize} maintain stricter unthresholded false-positive control ($0.0\%\text{--}1.3\%$ C0 FP and $16.7\%\text{--}19.6\%$ $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}}$ vs.\ $24.4\%$).
+\end{enumerate}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{fig3_multifield_real_attribution.png}
-    \caption{(A) Zero-shot performance across all four independent Galactic fields ($N = 364$ real stars), separated explicitly into Level~1 (on-target EB vetting), Level~2 (neighbor-contamination detection with and without probabilistic abstention), and Level~3 (exact-star neighbor localization). (B) Four-role by three-class confusion matrix for the frozen \texttt{M11-S41} ensemble.}
+    \caption{(A) Exact-star Top-1 neighbor attribution on the sealed blind lockbox ($n = 209$ sub-$21''$ contaminants across 16 unseen TESS sectors, 95\% Wilson intervals). (B) Stratification across all $n = 264$ real contaminants by \citet{Prsa2022} morphology ($m < 0.5$ detached vs.\ $m \ge 0.5$ semi-detached/contact) and angular separation, revealing strong physical complementarity between ephemeris-free neural attribution and analytical PSF/harmonic fitting.}
     \label{fig:fig3}
 \end{figure*}
 
-\begin{enumerate}
-    \item \textbf{Level 1 --- On-Target EB Vetting (Well-Calibrated):} Across all 364 real stars, \texttt{M11-S41} achieves $\mathrm{ROC\text{-}AUC} = 0.9204$, $\mathrm{PR\text{-}AUC} = 0.7912$, and well-calibrated on-target probabilities ($\mathrm{ECE}_{\mathrm{C1}} = 0.0406$), recovering $47/65$ ($72.3\%$, 95\% Wilson CI $[60.4\%, 81.7\%]$) real EBs with low false-positive rates on unbiased field controls ($10/185 = 5.4\%$) and real non-EB variables ($7/88 = 8.0\%$). On Vela+Norma ($N=126$), \texttt{M11-MultiSec} preserves identical ranking ($\mathrm{ROC\text{-}AUC} = 0.9205$, $\mathrm{ECE}_{\mathrm{C1}} = 0.0311$) while cutting unbiased-control false positives threefold ($3.3\% \to 1.1\%$).
-    \item \textbf{Level 2 --- Neighbor Contamination Detection and Abstention:} Without confidence thresholding, \texttt{M11-S41} flags $13/26$ ($50.0\%$) real C2 systems, but uncalibrated $\mathrm{C0}\to\mathrm{C2}$ drift under unseen sector systematics ($89/273 = 32.6\%$, $\mathrm{ECE}_{\mathrm{C2}} = 0.290$) limits raw observed C2 precision to $13/105$ ($12.4\%$). Applying probabilistic abstention (Figure~\ref{fig:fig4}(C)) sharply separates true contaminants from systematic drift: requiring $P(\mathrm{C2}) \ge 0.75$ reduces $\mathrm{C0}\to\mathrm{C2}$ drift from $32.6\%$ to $5.9\%$ ($16/273$) at $30.4\%$ precision, and $P(\mathrm{C2}) \ge 0.95$ reaches $71.4\%$ precision ($5/7$) with $0.7\%$ drift ($2/273$). On Vela+Norma, \texttt{M11-MultiSec} improves high-confidence C2 calibration further, reaching $60.0\%$ precision ($2.0\%$ drift) at $P(\mathrm{C2}) \ge 0.75$ and $100.0\%$ precision ($3/3$, $0.0\%$ drift) at $P(\mathrm{C2}) \ge 0.85$.
-    \item \textbf{Level 3 --- Exact-Star Neighbor Localization:} Across all 26 real neighbor-contaminated systems without conditioning on a C2 flag, \texttt{M11-S41} identifies the exact contaminating Gaia DR4 star at Top-1 in $13/26$ cases ($50.0\%$, 95\% Wilson CI $[32.1\%, 67.9\%]$) and Top-2 in $18/26$ ($69.2\%$). Conditioned on flagged C2 predictions, exact-star Top-1 rises to $9/13$ ($69.2\%$, CI $[42.4\%, 87.3\%]$), and reaches $100\%$ ($7/7$) for high-confidence flags ($P(\mathrm{C2}) \ge 0.75$).
-\end{enumerate}
+\subsection{Probabilistic Abstention, Conformal Coverage, and Realistic Sky Prevalences} \label{sec:calibration}
 
-Photometric and BLS inspection of audited discrepancies in Puppis and Perseus clarifies residual failure modes: all three audited unbiased-control false positives of \texttt{M11-S41} (including a $P(\mathrm{C1})=0.920$ alert on \texttt{Gaia DR4 247725265436879232}) were corrected to Class~0 by \texttt{M11-MultiSec}, whereas missed Gaia DR3 EBs split into low-SNR TESS dips ($\mathrm{SDE} = 4.78$) and short-period ($P = 0.62\text{--}0.94\;\mathrm{d}$) near-sinusoidal contact binaries attenuated near the rotator-rejection decision boundary.
+\begin{table*}[t]
+\centering
+\caption{Lockbox C2 Abstention Trade-Off, Exact-Star Top-1 Accuracy, and Bayes-Reweighted Precision Under Realistic Sky Prevalences (1\%, 5\%, 10\%) for \texttt{M11-v4-7x7 (TempSc)}.}
+\label{tab:abstention}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+Threshold $\tau_{\mathrm{C2}}$ & \stk{Sub-21$''$ Recall}{($n=209$)} & \stk{C0$\to$C2 Drift}{($n=153$)} & \stk{Observed}{Precision} & \stk{Prec.\ at}{10\% / 5\% / 1\% Prev.} & \stk{Top-1 Star}{among TP C2} \\
+\midrule
+$P(\mathrm{C2}) \ge 0.30$ & 54.5\% (114/209) & 14.4\% & 65.5\% & 29.7\% / 16.6\% / 3.7\% & 86.0\% \\
+$P(\mathrm{C2}) \ge 0.50$ & 49.3\% (103/209) & 7.2\%  & 69.6\% & 43.2\% / 26.5\% / 6.5\% & 86.4\% \\
+$P(\mathrm{C2}) \ge 0.75$ & 42.1\% (88/209)  & 3.3\%  & 71.0\% & 58.9\% / 40.4\% / 11.5\% & 86.4\% \\
+$P(\mathrm{C2}) \ge 0.85$ & 39.2\% (82/209)  & 2.6\%  & 73.2\% & 62.5\% / 44.1\% / 13.2\% & 89.0\% \\
+$P(\mathrm{C2}) \ge 0.95$ & 34.4\% (72/209)  & 2.0\%  & 73.5\% & 66.1\% / 48.0\% / 15.1\% & 87.5\% \\
+\midrule
+\texttt{TempVec} ($\ge 0.50$) & 26.8\% (56/209) & 0.7\% & 73.7\% & 82.0\% / 68.3\% / 29.3\% & 89.3\% \\
+\texttt{TempVec} ($\ge 0.75$) & 15.3\% (32/209) & 0.0\% & 71.1\% & 100.0\% / 100.0\% / 100.0\%$^\ast$ & 90.6\% \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize \textbf{Note.} Realistic-prevalence precision computed via Bayes' rule $\mathrm{Prec}(\pi) = \pi\,\mathrm{TPR} / [\pi\,\mathrm{TPR} + (1-\pi)\,\mathrm{FPR}]$ from lockbox Sub-21$''$ recall ($\mathrm{TPR}$) and real C0 drift ($\mathrm{FPR}$). $^\ast$Zero observed C0 false positives ($0/153$, 95\% Wilson upper bound $2.4\%$) yields a nominal $100\%$ point estimate at $15.3\%$ recall; true $1\%$-prevalence precision is bounded below by $\ge 6\%$ under the upper confidence limit. Empirical conformal coverage at nominal $90\%$ ($\alpha = 0.10$) is $76.9\%$ (avg.\ set size $1.33$) for \texttt{TempSc}, $64.8\%$ ($1.20$) for \texttt{TempVec}, and $68.6\%$ ($1.07$) for \texttt{v4-11x11 (Cal)}.
+\end{minipage}
+\end{table*}
 
-\subsection{Unified Cross-Sector Transfer (Sector 41 $\to$ Sector 54) and Multi-Sector Mitigation} \label{sec:crosssector}
+Figure~\ref{fig:fig4} and Table~\ref{tab:abstention} evaluate probability calibration and realistic operational deployment. On-target C1 PR curves (Figure~\ref{fig:fig4}(A)) confirm near-identical ranking between \texttt{M11-v4-11x11}, \texttt{M11-v4-7x7}, and \texttt{Phys-PSF (BLS)}. For neighbor contamination, abstaining at $P(\mathrm{C2}) \ge 0.85\text{--}0.95$ on \texttt{M11-v4-7x7 (TempSc)} retains $34.4\%\text{--}39.2\%$ recall with $2.0\%\text{--}2.6\%$ C0 drift and $87.5\%\text{--}89.0\%$ exact-star Top-1 among true alerts, corresponding to $44.1\%\text{--}48.0\%$ precision at $5\%$ sky prevalence ($13.2\%\text{--}15.1\%$ at $1\%$ prevalence). Pushing drift to $0.7\%$ via \texttt{TempVec} ($\tau \ge 0.50$) lifts $5\%$-prevalence precision to $68.3\%$ ($29.3\%$ at $1\%$, Top-1 $89.3\%$) at $26.8\%$ recall. Crucially, split conformal prediction tuned on validation falls short of its $90\%$ nominal target on the unseen lockbox sectors ($76.9\%$ empirical coverage for \texttt{TempSc}, $64.8\%$ for \texttt{TempVec}, $68.6\%$ for \texttt{v4-11x11}), directly demonstrating that exchangeability does not strictly hold across unseen TESS camera/sector domains.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{fig4_cross_sector_s054.png}
-    \caption{(A) Unified synthetic cross-sector benchmark on 99 blind Cygnus test hosts re-observed in Sector~54 ($N = 297$): \texttt{M11-S41} degrades under the $-12.3^\circ$ roll and PSF shift ($\mathrm{Macro\text{-}F1} = 0.715 \to 0.661$), whereas four-sector training (\texttt{M11-MultiSec}) eliminates the synthetic drop ($\mathrm{Macro\text{-}F1} = 0.723$, $\mathrm{FP} = 2.02\%$). (B) Real-sky cross-sector stability across $N = 305$ blind Cygnus targets observed in both Sectors~41 and 54: \texttt{M11-MultiSec} more than doubles Cohen's $\kappa$ ($0.126 \to 0.273$) and boosts rank correlations $\rho_{\mathrm{C1}}, \rho_{\mathrm{C2}}$. (C) Real-sky probabilistic abstention curve for $P(\mathrm{C2})$ across four independent fields ($N = 364$) and Vela+Norma (\texttt{M11-MultiSec}), demonstrating $100\%$ exact-star Top-1 among true detections for $\tau_{\mathrm{C2}} \ge 0.75$.}
+    \caption{(A) On-target C1 Precision--Recall curves on the 542-star blind lockbox. (B) Lockbox C2 probabilistic abstention curve for \texttt{M11-v4-7x7 (TempSc)} showing exact-star Top-1, recall, drift, and Bayes-reweighted precision at $10\%$, $5\%$, and $1\%$ sky prevalences. (C) Sixfold reduction of real-sky $\mathrm{C0}\to\mathrm{C2}$ drift from \texttt{M11-S41 (v3)} to calibrated \texttt{M11-v4} alongside \texttt{Phys-PSF (BLS)}.}
     \label{fig:fig4}
 \end{figure*}
 
-To evaluate instrumental domain shift under identical architecture and protocol, we match blind validation and test targets in Cygnus between Sector~41 and Sector~54 ($\Delta\mathrm{roll} = -12.3^\circ$, different CCD/PSF geometry). On synthetic injections placed onto $99$ matched blind test hosts in Sector~54 ($N = 297$ zero-shot cubes; Figure~\ref{fig:fig4}(A)), the single-sector \texttt{M11-S41} ensemble drops from $\mathrm{Macro\text{-}F1} = 0.7146$ to $0.6614$ ($\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = 3.03\%$). In contrast, \texttt{M11-MultiSec} completely eliminates the synthetic cross-sector penalty, achieving $\mathrm{Macro\text{-}F1} = 0.7227$, $\mathrm{PR\text{-}AUC} = 0.9705$, $\mathrm{Sub\text{-}px\ ROC} = 0.9713$, and $\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = 2.02\%$ (with only a $-0.016$ in-domain trade-off on Sector~41, Table~\ref{tab:main_bench}).
-
-On the $N = 305$ matched real Cygnus validation and test stars (Figure~\ref{fig:fig4}(B)), \texttt{M11-S41} exhibits weak cross-sector agreement ($54.8\%$, Cohen's $\kappa = 0.126$, Spearman $\rho_{\mathrm{C1}} = 0.579$, $\rho_{\mathrm{C2}} = 0.355$), driven by Sector~54 C2 inflation ($14.8\% \to 44.6\%$). Multi-sector training with randomized PSFs and scattered-light negatives substantially improves real-sky stability: \texttt{M11-MultiSec} raises agreement to $68.9\%$, \textbf{more than doubles Cohen's $\kappa$ to $0.273$}, increases $\rho_{\mathrm{C1}}$ to $0.715$ and $\rho_{\mathrm{C2}}$ to $0.555$, and lowers Sector~54 C2 inflation to $36.4\%$. Both ensembles independently recover the $48.39''$ Cygnus contaminant at its exact Gaia DR4 Node~12 in Sector~54 ($P(\mathrm{C2}) = 0.982$ for \texttt{M11-S41}, $0.702$ for \texttt{M11-MultiSec}).
-
 % ==============================================================================
-\section{Discussion and Conclusions} \label{sec:conclusion}
+\section{Limitations} \label{sec:limitations}
 % ==============================================================================
 
-Our experiments establish both the promise and the current operational boundaries of ephemeris-free, star-level sub-pixel eclipse attribution in TESS. Under controlled physical conditions, fusing continuous sub-pixel feature projection (\texttt{grid\_sample}) with edge-conditioned Gaia DR4 graph attention delivers strong neighbor-to-target false-positive suppression ($1.7\%$ ensemble FP), surpasses tabular spatial baselines and matches or outperforms detrended BLS-guided analytical PSF fitting while nearly doubling rejection of synthetic non-EB variability ($85.5\%$ vs.\ $47.0\%$).
+Our blind real-sky benchmark surfaces six concrete limitations that define the current boundaries of neural pixel-level attribution:
+\begin{enumerate}
+    \item \textbf{Catalog brightness selection bias:} In our lockbox, the trivial \texttt{Brightest Neighbor} ($\le 25''$) heuristic achieves $96.7\%$ Top-1 ($88.5\%$ in $11\times 11$) because \citet{Prsa2022} compiles bright short-cadence TESS EBs ($T \le 15.5$), which are almost always brighter than random field stars within $25''$. While \texttt{Brightest Neighbor} cannot separate quiet targets, on-target EBs, and blends (and fails for faint $G \sim 16\text{--}18$ BEBs), future real-sky benchmarks should incorporate fainter ground-based EB catalogs (e.g., ZTF) to break this brightness prior.
+    \item \textbf{Contact-binary attenuation:} Training Class~0 on real and synthetic rotators/ellipsoidal variables successfully slashes $\mathrm{C0}\to\mathrm{C2}$ drift sixfold, but creates an unavoidable trade-off against continuous semi-detached/contact binaries ($m \ge 0.5$), where analytical PRF and harmonic fitters outperform \texttt{M11-v4} by $+14\text{--}18\;\mathrm{pp}$.
+    \item \textbf{Camera 4 under-representation and tight blends:} Performance drops in Camera~4 ($46.4\%$ Top-1 vs.\ $72.9\%\text{--}75.0\%$ in Cameras~1 and 3) due to sparse Camera~4 training hosts ($n=37$), and at tight $4''\text{--}7''$ separations ($58.5\%\text{--}61.0\%$ vs.\ $75.6\%\text{--}78.0\%$ for analytical fitters) where sub-pixel PRF asymmetry dominates.
+    \item \textbf{Unmodeled catalog incompleteness and 32-node truncation:} When a real contaminant is missing from Gaia DR4, $15.4\%$ of blends leak into false C1 alerts (Table~\ref{tab:ablations}). In extremely crowded fields ($>32$ stars inside $11\times 11$, occurring in 272/542 lockbox cutouts), distance truncation can drop distant wing stars.
+    \item \textbf{Conformal shift and low-prevalence precision:} Because cross-sector systematics violate exchangeability, conformal sets under-cover ($76.9\%$ vs.\ $90\%$), and at $1\%$ blend prevalence even calibrated neural C2 flags require $\tau_{\mathrm{C2}} \ge 0.85\text{--}0.95$ or downstream physical confirmation to avoid excessive follow-up false alarms.
+    \item \textbf{Unlabeled domain adaptation:} Exploring self-supervised pretraining on millions of unlabeled multi-camera TESS pixel cubes remains open future work to close residual camera/sector drift without expanding labeled simulations.
+\end{enumerate}
 
-At the same time, zero-shot evaluation across four unseen Galactic fields ($N = 364$) and cross-sector re-observations ($N = 305$) reveals a clear hierarchy of real-sky readiness:
-\begin{itemize}
-    \item \textbf{On-target EB vetting (C1)} transfers cleanly across unseen cameras and sectors ($\mathrm{ROC\text{-}AUC} = 0.920$, $\mathrm{ECE} = 0.041$), making \texttt{SpatioTemporalGaiaAttr} immediately useful as a fast ephemeris-free triage filter ahead of classical Data Validation or \texttt{TESS-Localize}.
-    \item \textbf{Unthresholded neighbor attribution (C2)} remains sensitive to unseen sector systematics and unmodeled astrophysical variability ($32.6\%$ $\mathrm{C0}\to\mathrm{C2}$ drift across four fields). Four-sector training with PSF and scattered-light randomization (\texttt{M11-MultiSec}) eliminates synthetic cross-sector degradation ($\mathrm{Macro\text{-}F1} = 0.661 \to 0.723$) and doubles real-sky $\kappa$ ($0.126 \to 0.273$), proving that background diversity directly mitigates instrumental drift.
-    \item \textbf{Probabilistic abstention bridges simulation to operations:} abstaining on low-confidence C2 flags ($\tau_{\mathrm{C2}} \ge 0.75\text{--}0.95$) compresses real-sky drift to $5.9\%\text{--}0.7\%$ while achieving $100\%$ exact-star Top-1 accuracy among true detections (and $100\%$ precision at $\tau_{\mathrm{C2}} \ge 0.85$ with \texttt{M11-MultiSec} on Vela+Norma).
-\end{itemize}
+% ==============================================================================
+\section{Conclusions} \label{sec:conclusion}
+% ==============================================================================
 
-Future work scaling training across all TESS camera/CCD geometries, incorporating empirical real-star non-EB negatives (e.g., contact variables and multi-periodic pulsators), and pairing high-confidence neural node attributions with targeted analytical PSF verification offers a direct path toward automated, population-scale blend resolution in crowded TESS fields.
+We developed and rigorously audited \texttt{SpatioTemporalGaiaAttr} (\texttt{v4}) for ephemeris-free, star-level sub-pixel eclipse attribution in TESS. Controlled Sector~41 experiments (10 seeds, 4-fold spatial CV, and complete branch ablations) establish that differentiable sub-pixel projection (\texttt{grid\_sample}) and per-pixel temporal convolutions (TCN) drive strong attribution performance ($\mathrm{Macro\text{-}F1} = 0.774$, $\mathrm{Top\text{-}1} = 73.5\%$), while graph message passing and auxiliary normalizing-flow losses add negligible benefit once two-pass detrending is applied.
+
+Evaluated on a cryptographically sealed blind real-sky lockbox of $N = 542$ stars across 16 unseen TESS sectors and all four cameras, multi-camera \texttt{M11-v4} trained with real hard negatives and validation temperature scaling slashes real-sky $\mathrm{C0}\to\mathrm{C2}$ drift sixfold ($44.4\% \to 7.2\%$) and achieves statistical parity overall with \texttt{Phys-PSF (BLS)} and \texttt{TESS-Localize} ($69.9\%\text{--}71.8\%$ vs.\ $69.4\%\text{--}70.8\%$ Top-1) without running periodograms. Crucially, morphology stratification reveals a strong operational synergy: \textbf{\texttt{M11-v4-11x11} outperforms analytical fitters by $+18\text{--}20\;\mathrm{pp}$ on narrow, transit-like detached binaries ($74.6\%$ vs.\ $54.4\%\text{--}57.0\%$)}, whereas \texttt{Phys-PSF (BLS)} and \texttt{TESS-Localize} excel on continuous contact binaries ($78.0\%\text{--}81.3\%$) and maintain lower unthresholded false-positive rates ($0.7\%\text{--}1.3\%$). Combining fast ephemeris-free neural triage and detached-eclipse attribution with targeted analytical PRF verification provides a practical, population-scale blueprint for blend resolution in crowded TESS fields.
 
 \section*{Data and Code Availability}
-All source code (\texttt{forward\_engine.py}, \texttt{v3\_core.py}), reproducible Google Colab notebooks, three-seed model checkpoints (\texttt{M11-S41} and \texttt{M11-MultiSec}), audited benchmark summaries, per-star zero-shot catalogs, and SHA-256 checksums are publicly available at \url{https://github.com/miguelalexsantacruz-bit/TESS-Gaia-SBI} and archived on Zenodo (\doi{10.5281/zenodo.25308923}).
+All source code (\texttt{v4\_core.py}, \texttt{v3\_core.py}), reproducible Google Colab notebooks, trained model checkpoints, the sealed lockbox manifest, per-star predictions, and SHA-256 checksums are publicly available at \url{https://github.com/miguelalexsantacruz-bit/TESS-Gaia-SBI} and archived on Zenodo (\doi{10.5281/zenodo.25308923}).
+
+\appendix
+
+\section{Auxiliary Normalizing Flow Branch} \label{app:flow}
+Earlier prototypes (\texttt{M11-S41 v3}) attached a Conditional RealNVP normalizing flow \citep{Dinh2017} predicting $(\log P, D/P, \delta_1, \delta_2/\delta_1)$ with weight $\lambda_{\mathrm{flow}} = 0.15$. A three-seed controlled ablation on Sector~41 comparing $\lambda_{\mathrm{flow}} = 0.15$ against $\lambda_{\mathrm{flow}} = 0$ (\texttt{M11-NoSBI}) showed no measurable gain on any metric: $\Delta\mathrm{Macro\text{-}F1} = +0.0014$ ($p_{\mathrm{raw}} = 0.83$), $\Delta\mathrm{PR\text{-}AUC} = +0.0011$ ($p_{\mathrm{raw}} = 0.77$), $\Delta\mathrm{FP}_{\mathrm{C2}\to\mathrm{C1}} = +0.28\;\mathrm{pp}$ ($p_{\mathrm{raw}} = 0.64$), and $\Delta\mathrm{Top\text{-}1} = -0.6\;\mathrm{pp}$. We therefore removed the auxiliary flow from \texttt{M11-v4} to simplify training and isolate spatial attribution.
 
 \bibliographystyle{aasjournalv7}
 \bibliography{references}
