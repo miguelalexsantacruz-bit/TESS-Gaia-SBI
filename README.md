@@ -1,7 +1,7 @@
 # Sub-Pixel Star-Level Eclipse Attribution in TESS Pixel Cubes (`v4.5.0`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367270.svg)](https://doi.org/10.5281/zenodo.25367270)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367270.svg)](https://doi.org/10.5281/zenodo.25367270)(https://doi.org/10.5281/zenodo.25399812)
 
 Definitive manuscript release (**`v4.5.0`**) accompanying:
 
