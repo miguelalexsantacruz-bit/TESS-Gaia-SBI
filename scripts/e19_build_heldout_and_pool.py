@@ -184,13 +184,65 @@ def download_heldout_h5(manifest_csv, out_h5, workers=3):
                 gt.attrs["eb_morph"]      = float(m["eb_morph"]) if np.isfinite(m.get("eb_morph", np.nan)) else np.nan
                 hf.flush()
 
+
+def download_train_pool_h5(manifest_csv, out_h5, workers=3):
+    """Rebuilds e19_train_pool_v4_11x11.h5 (299 quiet_hosts + 116 real_hard_negatives) from e19_train_pool_manifest.csv."""
+    df = pd.read_csv(manifest_csv)
+    with h5py.File(out_h5, "a") as hf:
+        g_q, g_h = hf.require_group("quiet_hosts"), hf.require_group("real_hard_negatives")
+        existing = set(g_q.keys()) | set(g_h.keys())
+        pending = []
+        for _, r in df.iterrows():
+            if r["key"] in existing: continue
+            rd = r.to_dict()
+            rd["true_role"] = "C0_Field_Unbiased" if r["pool_role"] == "quiet_host" else "C0_Hard_NonEB_Var"
+            rd["eb_source_id"] = -1
+            pending.append(rd)
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for fut in as_completed([ex.submit(fetch_cutout_11x11, rd) for rd in pending]):
+                res = fut.result()
+                if res is None: continue
+                m = res["meta"]
+                parent = g_q if m["pool_role"] == "quiet_host" else g_h
+                gt = parent.create_group(m["key"])
+                gt.create_dataset("flux", data=res["flux"], compression="gzip", compression_opts=2)
+                gt.create_dataset("neighbor_features", data=res["nb"])
+                gt.create_dataset("t30", data=res["t30"])
+                gt.attrs["source_id"], gt.attrs["sector"], gt.attrs["camera"] = int(m["source_id"]), int(m["sector"]), int(res["cam"])
+                gt.attrs["ra"], gt.attrs["dec"], gt.attrs["var_class"] = float(m["ra"]), float(m["dec"]), str(m.get("var_class", "QUIET"))
+                hf.flush()
+
+def download_val_vela_norma_h5(manifest_csv, out_h5, workers=3):
+    """Rebuilds native 11x11 Vela+Norma calibration cutouts (N=126) from e17_val_vela_norma_manifest.csv."""
+    df = pd.read_csv(manifest_csv)
+    with h5py.File(out_h5, "a") as hf:
+        grp = hf.require_group("targets")
+        existing = set(grp.keys())
+        pending = [{**r.to_dict(), "eb_source_id": -1} for _, r in df.iterrows() if r["key"] not in existing]
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for fut in as_completed([ex.submit(fetch_cutout_11x11, rd) for rd in pending]):
+                res = fut.result()
+                if res is None: continue
+                m = res["meta"]
+                gt = grp.create_group(m["key"])
+                gt.create_dataset("flux", data=res["flux"], compression="gzip", compression_opts=2)
+                gt.create_dataset("neighbor_features", data=res["nb"])
+                gt.create_dataset("t30", data=res["t30"])
+                gt.attrs["source_id"], gt.attrs["sector"], gt.attrs["true_role"] = int(m["source_id"]), int(m["sector"]), str(m["true_role"])
+                hf.flush()
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["check", "heldout", "train_pool", "val_vela_norma"], default="check")
     ap.add_argument("--manifest", default="data/raw/e19_lockbox_manifest.csv")
-    ap.add_argument("--out", default=None, help="If provided, downloads 11x11 cutouts into this HDF5 path.")
+    ap.add_argument("--out", default=None)
     ap.add_argument("--workers", type=int, default=3)
     args = ap.parse_args()
-    if args.out:
+    if args.mode == "heldout" and args.out:
         download_heldout_h5(args.manifest, args.out, workers=args.workers)
+    elif args.mode == "train_pool" and args.out:
+        download_train_pool_h5(args.manifest, args.out, workers=args.workers)
+    elif args.mode == "val_vela_norma" and args.out:
+        download_val_vela_norma_h5(args.manifest, args.out, workers=args.workers)
     else:
         print(f"Disjoint partitions verified | TRAIN={sorted(TRAIN_SECTORS)} | VAL={sorted(VAL_SECTORS)} | TEST={sorted(TEST_SECTORS)}")
