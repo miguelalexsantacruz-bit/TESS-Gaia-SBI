@@ -105,6 +105,16 @@ def main():
     print(f"\n=== 5. THROUGHPUT ({tp['gpu_name']}) ===")
     print(f"  7x7 5-seed end-to-end: {tp['pp_cpu_7x7']+tp['gpu_fwd_7x7_5s']:.2f} ms/star vs Phys-PSF (BLS) {tp['phys_psf_bls_cpu']:.1f} ms/star "
           f"({tp['phys_psf_bls_cpu']/(tp['pp_cpu_7x7']+tp['gpu_fwd_7x7_5s']):.1f}x speedup)")
+    e25 = json.loads((RES / "E25_v43_conformal_and_throughput.json").read_text())
+    ca7  = e25["conformal_strict_audit"]["M11_v4_7x7"]
+    ca11 = e25["conformal_strict_audit"]["M11_v4_11x11"]
+    print("\n=== 6. STRICT SPLIT CONFORMAL AUDIT (E25, alpha=0.10, nominal 90%) ===")
+    print(f"  7x7  : raw(126)={ca7['strict_raw_126']['test_cov']*100:.1f}% | disjoint Vela->Norma={ca7['strict_disjoint_velaT_normaQ']['test_cov']*100:.1f}% | Norma->Vela={ca7['strict_disjoint_normaT_velaQ']['test_cov']*100:.1f}%")
+    print(f"  11x11: raw(126)={ca11['strict_raw_126']['test_cov']*100:.1f}% | disjoint Vela->Norma={ca11['strict_disjoint_velaT_normaQ']['test_cov']*100:.1f}% | Norma->Vela={ca11['strict_disjoint_normaT_velaQ']['test_cov']*100:.1f}%")
+    det = e25["detached_exact_n114"]
+    assert abs(det["d_7_psf"]*100 - 16.67) < 0.1 and abs(det["d_11_psf"]*100 - 20.18) < 0.1
+    assert abs(det["d_7_tlc"]*100 - 14.04) < 0.1 and abs(det["d_11_tlc"]*100 - 17.54) < 0.1
+    print(f"  [OK Detached n=114] vs Phys-PSF: +{det['d_7_psf']*100:.1f}/+{det['d_11_psf']*100:.1f} pp | vs TL-CatP*: +{det['d_7_tlc']*100:.1f}/+{det['d_11_tlc']*100:.1f} pp")
     print("\n[ALL PAPER TABLES VERIFIED SUCCESSFULLY]")
 
 if __name__ == "__main__":
