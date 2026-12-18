@@ -1,14 +1,14 @@
-# Sub-Pixel Star-Level Eclipse Attribution in TESS Pixel Cubes (`v4.3.0`)
+# Sub-Pixel Star-Level Eclipse Attribution in TESS Pixel Cubes (`v4.4.0`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308923.svg)](https://doi.org/10.5281/zenodo.25308923)
 
-Definitive manuscript release (**`v4.3.0`**) accompanying:
+Definitive manuscript release (**`v4.4.0`**) accompanying:
 
 > **Sub-Pixel Star-Level Eclipse Attribution in TESS Pixel Cubes Conditioned on Gaia DR4 Astrometry**  
 > Miguel Alexander Santa Cruz Carrión (Universidad Nacional Mayor de San Marcos, Lima, Peru; ORCID: `0009-0002-6970-1211`)
 
-> **Version Map:** `v4.3.0` (`v4_core.py`, `scripts/`, `models/e20_v4_models/`, `results/E20`–`E25`) is the definitive manuscript version. Earlier prototypes (`v2.0.0`, `v3.0.0`, `v3_core.py`, `models/e12_*`, `models/e16_*`) are archived strictly as historical baselines for the `v3 → v4` progression reported in the paper.
+> **Version Map:** `v4.4.0` (`v4_core.py`, `scripts/`, `models/e20_v4_models/`, `results/E20`–`E26`) is the definitive manuscript version. Earlier prototypes (`v2.0.0`, `v3.0.0`, `v3_core.py`, `models/e12_*`, `models/e16_*`) are archived strictly as historical baselines for the `v3 → v4` progression reported in the paper.
 
 ---
 
@@ -22,7 +22,7 @@ python scripts/reproduce_paper_tables.py
 
 ---
 
-## Verified Headline Results (`v4.3.0` — Held-Out Real-Sky Benchmark, $N = 542$, 16 Unseen Sectors)
+## Verified Headline Results (`v4.4.0` — Held-Out Real-Sky Benchmark, $N = 542$, 16 Unseen Sectors)
 
 | Method | C1 ROC / AP | C1 Recall | FP → C1 (Ctrl / Var / S21) | Sub-21" Rec. C2 | C0 → C2 Drift ($\downarrow$) | Sub-21" Top-1 ($n=209$) | Detached ($m<0.5$) / Contact ($m\ge 0.5$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -31,7 +31,7 @@ python scripts/reproduce_paper_tables.py
 | `Phys-PSF (BLS)` | **0.892** / 0.649 | 74.4% | **0.0% / 0.0% / 19.6%** | 52.6% | **0.7%** | 70.8% [64.3–76.6%] | 54.4% / **81.3%** |
 | `TESS-Localize (Blind)` | 0.811 / — | 64.8% | 0.0% / 1.3% / **16.7%** | 51.7% | 1.3% | 69.4% [62.8–75.2%] | 56.1% / 78.0% |
 | `TESS-Localize (CatP*)` | — | 76.0% | 0.0% / 1.3% / 23.9% | 71.8% | 1.3% | 70.3% [63.8–76.1%] | 57.0% / 78.7% |
-| `M11-S41 (v3, 1-sec)` | 0.815 / 0.621 | 64.8% | 5.2% / 5.3% / 28.2% | 36.4% | 44.4% | 68.9% [62.3–74.8%] | — |
+| `M11-S41 (v3, 1-sector)` | 0.815 / 0.621 | 64.8% | 5.2% / 5.3% / 28.2% | 36.4% | 44.4% | 68.9% [62.3–74.8%] | — |
 | `M11-v4-7x7 (Raw)` | 0.844 / 0.726 | 72.0% | 1.3% / 2.6% / 24.4% | **51.7%** | 13.7% | 69.9% [63.3–75.7%] | 71.1% / 64.0% |
 | **`M11-v4-7x7 (TempSc, Primary)`** | 0.843 / 0.722 | 72.8% | 1.3% / 2.6% / 24.4% | 49.8% | 7.2% | 69.9% [63.3–75.7%] | **71.1%** / 64.0% |
 | `M11-v4-11x11 (TempSc)` | 0.855 / **0.743** | **77.6%** | 3.9% / 13.2% / 30.1% | 48.3% | 15.0% | **70.8%** [64.3–76.6%] | **74.6%** / 62.7% |
@@ -43,12 +43,12 @@ python scripts/reproduce_paper_tables.py
 ## Citation
 
 ```bibtex
-@software{santa_cruz_carrion_2026_zenodo_v4_3,
+@software{santa_cruz_carrion_2026_zenodo_v4_4,
   author    = {Santa Cruz Carri{\'o}n, Miguel Alexander},
-  title     = {{TESS-Gaia-SBI (v4.3.0): Sub-Pixel Star-Level Eclipse Attribution in TESS Pixel Cubes}},
+  title     = {{TESS-Gaia-SBI (v4.4.0): Sub-Pixel Star-Level Eclipse Attribution in TESS Pixel Cubes}},
   year      = 2026,
   publisher = {Zenodo},
-  version   = {v4.3.0},
+  version   = {v4.4.0},
   doi       = {10.5281/zenodo.25308923},
   url       = {https://doi.org/10.5281/zenodo.25308923}
 }
